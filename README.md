@@ -21,6 +21,17 @@ and purchase screens never push. The check: hand the screen to a nine-year-old o
 within seconds they know what it is and what to press. The conventions, numbers and sources are in
 [roblox-conventions.md](plugin/skills/impeccable-roblox/reference/roblox-conventions.md).
 
+## With and without the plugin
+
+![A Starter Pack popup on a phone, three times: the original, the version polished with impeccable-roblox, and the version polished without it](docs/with-without-starter-pack.jpg)
+
+Both runs used the same model and the same request: *"polish the starter pack popup so its ready
+to ship. most of our players are kids on phones"*. The results were rendered in a Studio playtest
+on a simulated iPhone. Both runs removed the fake timer and the pressure copy. With the plugin, Buy
+shows the price and the Robux icon, a red X sits in the corner, and the card fits the screen.
+Without it, Buy has no price, and the card runs off the bottom of the screen and up under the
+Roblox buttons. That is one run each; the [eval scores](#evals) average three runs per case.
+
 ## Install
 
 Claude Code:
@@ -35,6 +46,24 @@ Other agents (Codex, Cursor and others that read skills): copy the folder
 plugin's hook and reviewer agent.
 
 ## Use
+
+There are six ways to use it:
+
+- **Ask in plain words.** Claude loads the skill on its own when a request is about how game UI
+  looks or feels, such as "add a shop where players spend coins on trails". It plans the screen,
+  then builds it to the skill's rules.
+- **Run a command**, such as `/impeccable-roblox critique src/client/UI/Shop.luau`. The commands
+  are listed below.
+- **Ask the `roblox-ui-reviewer` agent for a second opinion**, for example "have
+  roblox-ui-reviewer check the shop". It scores one surface and ranks findings with file:line
+  evidence, and it never edits. `critique` also calls it.
+- **Let the [hook](#hook) catch slips.** It checks each UI file Claude edits and hands the
+  findings back.
+- **Run [ui-check](#ui-check)** yourself or in CI.
+- **Record the look** with `/impeccable-roblox document`. It writes `DESIGN.md` and `.ui-check`,
+  so later work matches.
+
+The commands:
 
 ```
 /impeccable-roblox <command> [surface]
@@ -114,6 +143,17 @@ In Claude Code, the plugin runs `ui-check` after each `Edit`, `Write` or `MultiE
 Findings go back to Claude so it can fix them in the same turn. The hook never blocks an edit, and
 it stays silent when something it needs is missing.
 
+For example, after Claude writes a coins label with a Gotham font, `TextScaled` and a raw colour,
+it gets this back:
+
+```
+ui-check found UI convention issues in CoinsLabel.luau (impeccable-roblox):
+CoinsLabel.luau:12: legacy-font: Gotham/Arial font: use Builder Sans (Enum.Font.BuilderSans, BuilderSansBold, BuilderSansExtraBold, or Font.fromEnum)
+CoinsLabel.luau:13: text-scaled: TextScaled ignores the player PreferredTextSize setting: use a fixed TextSize from the type scale (world UI may allow it with a comment)
+CoinsLabel.luau:14: raw-color: raw color: read it from the theme module
+Fix them, or mark a permanent exception with "-- ui-check: allow <rule> <reason>".
+```
+
 Turn it off for one project with `hook = off` in `.ui-check`, or everywhere by setting the
 environment variable `IMPECCABLE_ROBLOX_HOOK=0`.
 
@@ -135,6 +175,22 @@ claude plugin eval . --scaffold --allow-tools Bash Write Edit
 These are billed model runs. On Windows, use `--allow-tools Write Edit` (the eval runner cannot
 sandbox a shell there). See [evals/README.md](evals/README.md) for cheaper options and how the cases
 are built.
+
+Results for 0.3.0, with three runs per arm. A score is the share of a case's checks that a run
+passed, averaged over the runs.
+
+| Case | With the plugin | Without |
+|---|---|---|
+| critique-hud | 0.92 | 0.47 |
+| fix-sprint-button | 0.93 | 0.74 |
+| shape-live-ops-banners | 0.88 | 0.58 |
+| shape-death-screen | 0.81 | 0.67 |
+| critique-starter-pack | 0.89 | 0.89 |
+| **Mean** | **0.88** | **0.67** |
+
+critique-starter-pack does not separate the two arms yet: without the plugin, Claude already finds
+most of the problems planted there. A run with the plugin costs about twice as much ($0.42 against
+$0.22 on average) and takes about a third longer, because it reads the rules and checks its own work.
 
 ## Development
 
