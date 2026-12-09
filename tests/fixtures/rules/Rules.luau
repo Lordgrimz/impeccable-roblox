@@ -31,3 +31,8 @@ spawn(print) -- ui-check: allow raw-color wrong rule
 -- ui-check: allow touch-enabled stale
 
 print(UserInputService.TouchEnabled, touch, cframe)
+-- Rich-text colors: literal values are flagged, values built from a color are fine.
+label.Text = '<font color="#ff0000">Hit</font>'
+label.Text = "<stroke color=\"rgb(0, 0, 0)\" thickness=\"2\">Hit</stroke>"
+label.Text = '<font color="#' .. label.TextColor3:ToHex() .. '">Hit</font>'
+label.Text = `<font color="#{label.TextColor3:ToHex()}">Hit</font>`

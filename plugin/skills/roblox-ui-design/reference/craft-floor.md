@@ -17,6 +17,7 @@ project also runs it in CI, nothing else will catch these for you.
 | `legacy-font` | `Enum.Font.Gotham*`, `Enum.Font.Arial*` | Builder Sans: `Enum.Font.BuilderSans`, `BuilderSansMedium`, `BuilderSansBold`, `BuilderSansExtraBold`; for new work `FontFace = Font.fromEnum(Enum.Font.BuilderSansBold)` |
 | `text-scaled` | `TextScaled = true` | a fixed `TextSize` from the type scale; world UI on a fixed canvas may keep it with an allow comment |
 | `raw-color` | `Color3.fromRGB/new/fromHex/fromHSV` outside the theme module | a token: read the theme module (`.ui-check` `theme`), or copy the value from `DESIGN.md` while there is none |
+| `rich-color` | a literal colour in rich-text markup: `<font color="#ff0000">`, `rgb(...)`, also `<stroke>` and `<mark>` | build the tag from a token: `'<font color="#' .. Theme.accent:ToHex() .. '">'` |
 | `touch-enabled` | `UserInputService.TouchEnabled` used to pick UI | `UserInputService.PreferredInput` (touch laptops report `TouchEnabled`) |
 | `text-stroke` | `TextStrokeTransparency`, `TextStrokeColor3` | a `UIStroke` child with `ApplyStrokeMode = Contextual` |
 | `border-pixel` | `BorderSizePixel > 0` | a `UIStroke` child with `ApplyStrokeMode = Border` |
@@ -32,7 +33,14 @@ line or two (a font, `PreferredInput`, a `UIStroke` swap) and say so in the repo
 sibling's fix is real work: fix the file you were asked to change, leave the sibling's finding
 standing in `ui-check`, and name it in the report as the next change.
 
-A clean run proves only these seven rules. Everything below needs your eyes on a capture.
+A clean run proves only these eight rules. Everything below needs your eyes on a capture.
+
+When the script cannot run (no shell, or the shell was refused), apply the rules by search instead
+of dropping them: search the files with your search tool for each rule's pattern (`Enum.Font.Gotham`,
+`Enum.Font.Arial`, `TextScaled = true`, `Color3.from` and `Color3.new`, `color="#` and `color="rgb(`,
+`TouchEnabled`, `TextStroke`, `BorderSizePixel`, bare `wait(`, `spawn(`, `delay(`). Report each hit
+under its rule name with its fix from the table, the way a `ui-check` line would read, and say the
+findings came from a search because the script did not run.
 
 ## Verify on the built result
 

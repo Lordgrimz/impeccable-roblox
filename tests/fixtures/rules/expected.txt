@@ -7,3 +7,5 @@ Rules.luau:11: border-pixel: border drawn with BorderSizePixel: use a UIStroke c
 Rules.luau:12: legacy-wait: legacy scheduler call: use task.wait, task.spawn or task.delay
 Rules.luau:29: legacy-wait: legacy scheduler call: use task.wait, task.spawn or task.delay
 Rules.luau:33: touch-enabled: TouchEnabled says a touch screen exists, not what the player uses: use UserInputService.PreferredInput
+Rules.luau:35: rich-color: color written into rich-text markup: build the tag from a theme color (Color3:ToHex())
+Rules.luau:36: rich-color: color written into rich-text markup: build the tag from a theme color (Color3:ToHex())

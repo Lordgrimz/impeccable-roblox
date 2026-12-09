@@ -4,7 +4,7 @@ description: "Design judgment and proof for Roblox game UI: the HUD (health bar,
 user-invocable: true
 argument-hint: "[shape|critique|polish|layout|typeset|colorize|clarify|animate|adapt|onboard|distill|quieter|bolder|delight|document] [surface]"
 license: Apache-2.0
-version: 0.1.1
+version: 0.1.2
 ---
 
 # Roblox UI design
@@ -113,7 +113,8 @@ A UI change is done only when all of these hold:
 
 1. `bash "${CLAUDE_SKILL_DIR}/scripts/ui-check.sh" <changed files>`, run from the project root,
    prints no findings, except permanent exceptions marked `-- ui-check: allow <rule> <reason>`
-   (never a deferred fix; see [reference/craft-floor.md](reference/craft-floor.md)).
+   (never a deferred fix; see [reference/craft-floor.md](reference/craft-floor.md)). Without a
+   shell, search for its rules as craft-floor.md describes and say the script did not run.
 2. The project's formatter, linter and type checker pass, if it uses them (StyLua, selene,
    luau-lsp).
 3. Every text colour you set or changed has its contrast ratio against its fill, per state, computed

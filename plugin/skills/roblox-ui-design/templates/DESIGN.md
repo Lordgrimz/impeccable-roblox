@@ -123,6 +123,7 @@ colours that belong to the look (a board's frame, a glow) in their own table, ma
 | `legacy-font` | <n> | <files> |
 | `text-scaled` | <n> | <files> |
 | `raw-color` | <n> | <files> |
+| `rich-color` | <n> | <files> |
 | `touch-enabled` | <n> | <files> |
 | `text-stroke` | <n> | <files> |
 | `border-pixel` | <n> | <files> |

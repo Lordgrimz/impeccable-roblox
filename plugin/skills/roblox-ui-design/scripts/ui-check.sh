@@ -33,6 +33,9 @@
 #                  World UI (SurfaceGui, BillboardGui) may allow it with a comment.
 #   raw-color      Color3.fromRGB/new/fromHex/fromHSV outside the theme module:
 #                  read the color from the theme.
+#   rich-color     a literal color in rich-text markup (<font color="#ff0000">, "rgb(255,0,0)",
+#                  also <stroke> and <mark>) outside the theme module: build the tag from a
+#                  theme color, '<font color="#' .. color:ToHex() .. '">'.
 #   touch-enabled  TouchEnabled: use UserInputService.PreferredInput.
 #   text-stroke    TextStrokeTransparency or TextStrokeColor3: use UIStroke.
 #   border-pixel   BorderSizePixel above 0: use UIStroke. BorderSizePixel = 0 is fine.
@@ -252,7 +255,7 @@ BEGIN {
 	for (i = 1; i <= n; i++) if (list[i] != "") is_theme[list[i]] = 1
 	ui_only = ENVIRON["UI_CHECK_UI_ONLY"] == "1"
 	theme_hint = ENVIRON["UI_CHECK_THEME_HINT"]
-	split("legacy-font text-scaled raw-color touch-enabled text-stroke border-pixel legacy-wait", names, " ")
+	split("legacy-font text-scaled raw-color rich-color touch-enabled text-stroke border-pixel legacy-wait", names, " ")
 	for (i in names) known[names[i]] = 1
 	current = ""
 }
@@ -314,6 +317,8 @@ FILENAME != current {
 		flag("text-scaled", "TextScaled ignores the player PreferredTextSize setting: use a fixed TextSize from the type scale (world UI may allow it with a comment)")
 	if (!theme && code ~ /Color3\.(fromRGB|new|fromHex|fromHSV)[ \t]*\(/)
 		flag("raw-color", "raw color: read it from the theme module" theme_hint)
+	if (!theme && code ~ /<(font|stroke|mark)[^>]*color[ \t]*=[ \t]*\\?["'\''][ \t]*(#[0-9A-Fa-f]|rgb[ \t]*\([ \t]*[0-9])/)
+		flag("rich-color", "color written into rich-text markup: build the tag from a theme color (Color3:ToHex())" theme_hint)
 	if (code ~ /TouchEnabled/)
 		flag("touch-enabled", "TouchEnabled says a touch screen exists, not what the player uses: use UserInputService.PreferredInput")
 	if (code ~ /TextStroke(Transparency|Color3)/)

@@ -35,8 +35,12 @@ constraints (Robux rules, server authority, the touch layout, performance).
 ### 2. Mode and job
 
 Name the mode (Operate, Persuade, Read, Experience; see `SKILL.md`) and write the screen's job in
-one sentence before any visual choice. On Operate surfaces the look lends only type, palette,
-density and one signature detail; controls and layout stay the ones players already know.
+one sentence before any visual choice. The sentence says what the player must take in or do and
+within how long: "within a second of dying, the player can name their killer and see how long until
+they respawn". No study gives these numbers; this skill's targets are about a second for a HUD or
+an interruption such as a death screen, and a few seconds for a menu. The test is that a playtester
+answers from the screen alone. On Operate surfaces the look lends only type, palette, density and
+one signature detail; controls and layout stay the ones players already know.
 
 ### 3. Direction: only for a new look
 
@@ -81,7 +85,8 @@ For a new look:
 
 The smallest brief that lets someone build without inventing:
 
-1. **Job and player:** who arrives, in which moment and on which device, and the mode.
+1. **Job and player:** the job sentence with its deadline (step 2), who arrives, in which moment and
+   on which device, and the mode.
 2. **Outcome:** the main task or action and what success looks like.
 3. **Direction:** inherited from a `DESIGN.md` that records it as chosen; the look found in the
    code, named and left open for the user (see step 3); or the picked option and its signature
@@ -92,10 +97,21 @@ The smallest brief that lets someone build without inventing:
    paths for touch, gamepad and keyboard, feedback and transitions. For gamepad, say what is
    selected first (`GuiService.SelectedObject`) and how selection moves, or why nothing on the
    surface is selectable. Intent, not property values.
-7. **Open decisions** a builder must not invent.
+7. **Player settings:** how the surface holds up under the three settings players change in the
+   Roblox menu.
+   - Text size: at the largest `GuiService.PreferredTextSize`, text the player must read grows
+     with the setting (`AutomaticSize`, `TextWrapped`) and the layout makes room. `TextScaled` and
+     `UITextSizeConstraint` opt text out of the setting; name any text kept fixed and why.
+   - Reduced motion: what replaces each movement when `GuiService.ReducedMotionEnabled` is true (a
+     fade on `GroupTransparency`, or a snap), and nothing pulses or loops.
+   - Background transparency: see-through panels multiply their `BackgroundTransparency` by
+     `GuiService.PreferredTransparency`, and text keeps its contrast on the fully opaque panel.
+   - Test all three from the Roblox menu during a playtest (see [adapt.md](adapt.md#the-capture-set)).
+8. **Open decisions** a builder must not invent.
 
 Use three to five bullets when the task is settled; the full structure only for multi-surface or
-open work. Do not restate the conversation.
+open work. A short brief still keeps the job's deadline and the player settings. Do not restate the
+conversation.
 
 ### 5. Confirm and stop
 

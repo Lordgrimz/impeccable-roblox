@@ -88,10 +88,12 @@ if [ "$out" = "$(cat "$fixtures/rules/expected.txt")" ]; then pass; else
 	fail "rules: output differs from expected.txt"
 	printf '%s\n' "$out" | diff - "$fixtures/rules/expected.txt"
 fi
-for rule in legacy-font text-scaled raw-color touch-enabled text-stroke border-pixel legacy-wait; do
+for rule in legacy-font text-scaled raw-color rich-color touch-enabled text-stroke border-pixel legacy-wait; do
 	case "$out" in *": $rule: "*) pass ;; *) fail "rules: no $rule finding" ;; esac
 done
-expect_err_has "rules: summary on stderr" "ui-check: 9 finding(s)"
+expect_err_has "rules: summary on stderr" "ui-check: 11 finding(s)"
+expect_out_lacks "rules: markup built with ToHex and .. is fine" "Rules.luau:37:"
+expect_out_lacks "rules: markup built with ToHex in a template string is fine" "Rules.luau:38:"
 expect_out_lacks "rules: same-line allow" "Rules.luau:22:"
 expect_out_lacks "rules: line-above allow" "Rules.luau:25:"
 expect_out_lacks "rules: comma allow" "Rules.luau:27:"
@@ -117,6 +119,7 @@ expect_out_lacks "./ prefix is dropped from paths (no ./)" "./Rules.luau"
 run "$fixtures/rules" "$sh" "$check" --theme Rules.luau Rules.luau
 expect_status "--theme: other findings remain" 1
 expect_out_lacks "--theme: raw-color exempt in theme" "raw-color"
+expect_out_lacks "--theme: rich-color exempt in theme" "rich-color"
 run "$fixtures/rules" "$sh" "$check" --theme Clean.luau --theme ./Rules.luau Rules.luau
 expect_out_lacks "--theme repeated: matches ./ spelling" "raw-color"
 run "$fixtures/rules" "$sh" "$check" --theme=Clean.luau Rules.luau

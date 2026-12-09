@@ -24,7 +24,9 @@ that leads with what to fix first, then questions that decide the scope.
      reviewer's: see [Separate reviewer](#separate-reviewer).
 3. **Assessment B: mechanical evidence**, only after A has returned.
    - `bash "${CLAUDE_SKILL_DIR}/scripts/ui-check.sh" <the target's files>` (no paths scans the
-     `.ui-check` folders, or UI-looking files under `src/`).
+     `.ui-check` folders, or UI-looking files under `src/`). When it cannot run, search for its
+     rules instead ([craft-floor.md](craft-floor.md#mechanical-floor-ui-check)) and list each hit
+     as a finding, with the fix the rule names.
    - The layout probe from [adapt.md](adapt.md#the-capture-set) on each device in the capture set.
    - `get_console_output` for errors from the game's own scripts.
    An empty result says what was scanned; it is never "clean". Neither tool judges design.

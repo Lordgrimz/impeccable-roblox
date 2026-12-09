@@ -173,8 +173,13 @@ local playerGui = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
 if playerGui == nil then
 	return "NO PlayerGui"
 end
+local viewport = workspace.CurrentCamera.ViewportSize
+-- TVs crop up to 5% at each edge. AbsolutePosition starts below the topbar inset; add it back.
+local tv = GuiService.ViewportDisplaySize == Enum.DisplaySize.Large
+local inset = GuiService:GetGuiInset()
+local margin = viewport * 0.05
 local lines = {
-	`viewport={workspace.CurrentCamera.ViewportSize} display={GuiService.ViewportDisplaySize} input={UserInputService.PreferredInput}`,
+	`viewport={viewport} display={GuiService.ViewportDisplaySize} input={UserInputService.PreferredInput}`,
 	`textSize={GuiService.PreferredTextSize} reducedMotion={GuiService.ReducedMotionEnabled} topbar={GuiService.TopbarInset}`,
 }
 local function shown(gui: Instance, root: Instance): boolean
@@ -200,8 +205,17 @@ for _, screen in playerGui:GetChildren() do
 				if p.X < -1 or p.Y < -1 or p.X + s.X > bounds.X + 1 or p.Y + s.Y > bounds.Y + 1 then
 					table.insert(lines, `OFFSCREEN {gui:GetFullName()} pos={p} size={s}`)
 				end
-				if (gui:IsA("TextLabel") or gui:IsA("TextButton")) and gui.Text ~= "" and not gui.TextFits then
-					table.insert(lines, `TEXT-CLIPPED {gui:GetFullName()}`)
+				local readable = false
+				if gui:IsA("TextLabel") or gui:IsA("TextButton") then
+					readable = gui.Text ~= ""
+					if readable and not gui.TextFits then
+						table.insert(lines, `TEXT-CLIPPED {gui:GetFullName()}`)
+					end
+				end
+				local q = gui.AbsolutePosition + inset -- position from the screen's top-left corner
+				if tv and (readable or gui:IsA("GuiButton"))
+					and (q.X < margin.X or q.Y < margin.Y or q.X + s.X > viewport.X - margin.X or q.Y + s.Y > viewport.Y - margin.Y) then
+					table.insert(lines, `TV-EDGE {gui:GetFullName()} pos={q} size={s}`)
 				end
 				if gui:IsA("GuiButton") and (s.X < 44 or s.Y < 44) then
 					table.insert(lines, `SMALL-TARGET {gui:GetFullName()} size={s}`)
@@ -227,8 +241,9 @@ return table.concat(lines, "\n")
   controls. The Xbox preset reports `KeyboardAndMouse` (no controller is connected): a console
   capture proves size, `display=Large` and the taller topbar (87 px), not controller prompts or
   selection. Check those in code and say they are unproven rather than forcing gamepad input.
-- The probe does not check the TV edge. On the console capture, look for anything within 5% of the
-  screen edge yourself.
+- `TV-EDGE` (console capture only, where the display size is `Large`): text or a button within 5%
+  of a screen edge, where a TV can crop it. Move it inward on TVs. Icons and decoration are not
+  checked; look at those on the capture yourself.
 - `SMALL-TARGET` on a non-interactive frame that happens to be a button is noise; on a control the
   player taps, it is a finding.
 

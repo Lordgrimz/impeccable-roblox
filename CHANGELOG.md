@@ -6,6 +6,27 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-09
+
+### Added
+
+- `ui-check` rule `rich-color`: a literal colour in rich-text markup (`<font color="#ff0000">`,
+  `rgb(...)`, also `<stroke>` and `<mark>`) outside the theme module. Tags built with
+  `Color3:ToHex()` pass.
+- The layout probe in `adapt.md` reports `TV-EDGE` on the console capture: text or a button within
+  5% of a screen edge, where a TV can crop it.
+
+### Fixed
+
+- `shape` briefs now design for the three player settings in the Roblox menu: text size
+  (`PreferredTextSize`), reduced motion (`ReducedMotionEnabled`) and background transparency
+  (`PreferredTransparency`), with how to test each. Plans missed text size in every eval run.
+- The job sentence in `shape` now carries a deadline ("within a second of dying, the player can
+  name their killer"), and a short brief keeps it.
+- When `ui-check` cannot run (no shell), the craft floor, `critique` and the proof list now apply
+  its rules by search instead of leaving the mechanical findings out. Eval critiques had dropped
+  the Gotham, `TouchEnabled` and text-size findings when the script could not run.
+
 ## [0.1.1] - 2026-12-09
 
 ### Fixed
@@ -41,6 +62,7 @@ All notable changes to this project are recorded here. The format follows
 - Eval cases under `evals/`, tests for `ui-check` and the hook under `tests/`, and CI on Linux,
   macOS and Windows.
 
-[Unreleased]: https://github.com/Lordgrimz/roblox-ui-design/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Lordgrimz/roblox-ui-design/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/Lordgrimz/roblox-ui-design/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Lordgrimz/roblox-ui-design/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Lordgrimz/roblox-ui-design/releases/tag/v0.1.0

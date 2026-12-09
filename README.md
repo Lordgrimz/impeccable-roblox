@@ -84,6 +84,7 @@ prints one finding per line as `path:line: rule: message` and exits 0 when clean
 | `legacy-font` | `Enum.Font.Gotham*`, `Enum.Font.Arial*` | Builder Sans |
 | `text-scaled` | `TextScaled = true` | a fixed `TextSize` from the type scale (world UI may allow it) |
 | `raw-color` | `Color3.fromRGB`, `.new`, `.fromHex`, `.fromHSV` outside the theme module | a colour from the theme module |
+| `rich-color` | a literal colour in rich-text markup (`<font color="#ff0000">`, `rgb(...)`) outside the theme module | a tag built from a theme colour with `Color3:ToHex()` |
 | `touch-enabled` | `TouchEnabled` | `UserInputService.PreferredInput` |
 | `text-stroke` | `TextStrokeTransparency`, `TextStrokeColor3` | a `UIStroke` child |
 | `border-pixel` | `BorderSizePixel` above 0 | a `UIStroke` child |
