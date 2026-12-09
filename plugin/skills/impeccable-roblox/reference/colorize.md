@@ -5,6 +5,7 @@ Use color for meaning, hierarchy and mood, inside the game's existing color lang
 ## When to use
 
 - A screen is grey and nothing tells the player where to look or what state they are in.
+- Everything is equally bright, so the action, the reward or the price does not stand out.
 - You add a state (ready, locked, on, selected, error) and need its color.
 - Text is hard to read against the world, or a state is shown by color alone.
 
@@ -23,8 +24,8 @@ wayfinding only. Colorize works inside the current look. A new palette is a new 
 3. Name the strategy before editing: the mood, the one color that leads, the contrast range, and
    how much of the screen gets color.
 4. Build roles, not a bag of swatches: background, surface, raised surface, text, muted text,
-   accent, danger, border, and the game meanings below. A new role goes in the theme with a name
-   that says its job.
+   accent, danger, border, and the game meanings below (currency, rarity, premium and unaffordable
+   among them where the game has them). A new role goes in the theme with a name that says its job.
 5. Read [craft-floor.md](craft-floor.md), then edit. Change tokens in one place; components read them.
 6. Check contrast and colorblind cues in screenshots, not by eye on a swatch.
 
@@ -42,8 +43,18 @@ meaning and record them in `DESIGN.md`. A typical list:
 | team colors | which side a player is on |
 
 Do not reuse a taken hue for anything else. If green is health, a green purchase button reads as
-healing; if red is danger, a red Close button reads as a threat. Pick the accent for a new surface
-from what is left, or from neutrals.
+healing. Pick the accent for a new surface from what is left.
+
+Roblox's own color conventions count as taken meanings, and players carry them between games
+(see [roblox-conventions.md](roblox-conventions.md#the-baseline)). Keep them even where they overlap
+the game's list:
+- Close is a red square button with a white X.
+- Disabled is gray. Locked is a lock icon plus a word, not gray alone.
+- A price the player cannot afford shows in red.
+- Premium or paid rewards carry a colored stripe or frame.
+- Rarity follows the ladder players know: Common gray, Uncommon green, Rare blue, Epic purple,
+  Legendary gold or orange. This is genre practice, not a Roblox doc. Always print the rarity word
+  too; the color alone fails color-blind players.
 
 **Tokens only.** Take every `Color3` from the token table in `DESIGN.md`, or from the project's
 theme module (for example `Theme.luau`, named as `theme` in `.ui-check`); the `raw-color` rule
@@ -86,12 +97,24 @@ end
 listen for its change signal. Text and strokes keep their own values.
 
 **Locked and disabled.** Controls often grey out during a cooldown, while the player is dead, or
-before a round starts. Grey must still read as "locked", not as "broken": keep labels legible and
-pair the grey with the cooldown sweep, a countdown or a short message.
+before a round starts. Grey must still read as "unavailable", not as "broken": keep labels legible
+and pair the grey with the cooldown sweep, a countdown or a short message. Something the player has
+not unlocked yet gets a lock icon and a word ("Level 10"), not grey alone.
 
-**Restraint.** Gradient text (`UIGradient` on a `TextLabel`) and decorative glows are off by
-default. A `UIGradient` earns a place as a scrim or a surface, not as decoration. Never put grey
-text on a colored surface; use a darker or lighter shade of that surface's hue instead.
+**Bright where it matters.** Roblox's guidance: bright, saturated colors for critical elements and
+muted shades for minor ones, and moderation is key
+([ui-ux-design](https://create.roblox.com/docs/production/game-design/ui-ux-design)).
+- Saturated color goes on the primary action, rewards, rarity and currency. Secondary buttons,
+  panels and labels take muted tones of the palette, not grey.
+- One thing per screen is the loudest. If the Buy button, the reward and three badges are all at
+  full strength, none of them leads.
+- Depth is allowed and expected: a contrasting container behind buttons, highlights or shadows, a
+  stroke around a panel, a `UIGradient` on a surface or button (for example lighter at the top,
+  darker at the bottom). Build each stop from theme tokens.
+- Gradient text only where [craft-floor.md](craft-floor.md) allows it: a large title, with a
+  `UIStroke`, and contrast checked against the gradient's worst stop.
+- Never put grey text on a colored surface; use a darker or lighter shade of that surface's hue
+  instead.
 
 **Lighting.** Roblox has no light and dark UI modes, but the world's lighting changes by map and
 time of day. Check the palette under each.
@@ -103,6 +126,7 @@ time of day. Check the palette under each.
   selene, luau-lsp).
 - Take the capture set from [adapt.md](adapt.md#the-capture-set): phone, PC, console, and the largest text size,
   over a bright and a dark part of the map.
-- Every color has a job. The eye lands on the intended action or state. Text passes contrast in
+- Every color has a job. The eye lands on the intended action or state, and the loudest thing on
+  screen is the one that matters. Roblox's color conventions are kept. Text passes contrast in
   every state. Each state still reads in a greyscale screenshot.
 - Then run [polish.md](polish.md).

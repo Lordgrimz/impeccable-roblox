@@ -18,10 +18,12 @@ the HUD. If the target is still undecided or the user wants a new look, that is 
    "Everything else stays" is literal: do not restyle the neighbors.
 2. Find why it reads flat. Usually the target skips moves the rest of the game already makes:
    the full-strength display size, the game's meaning colors, its motion, its density.
-3. Reject the reflex first: more particles, glow, shake, gradients and outlines are not bold.
-   They are noise.
-4. Plan one decisive move in the game's own vocabulary, then plan what quiets around it so the
-   move reads. If everything gets louder, the target gets flatter.
+3. Bolder means bigger, brighter and more contrast on the one thing that matters, plus a staged
+   moment where the target is a reward, purchase or level up (see [animate.md](animate.md)). The
+   reflex to reject is making everything loud at once: if the target and its neighbors all gain
+   size, color and effects, nothing leads.
+4. Plan the move in the game's own vocabulary, then plan what quiets around it so the move reads.
+   If everything gets louder, the target gets flatter.
 5. Run the skeleton test: picture the target with no text. Does the structure alone still say
    what it is and why it matters? If it only works once the words return, the boldness is in the
    text size, not the design.
@@ -46,8 +48,14 @@ play (see [colorize.md](colorize.md)).
 
 **Where Persuade and Experience can be bolder:**
 - A shop panel whose headline uses the display role at full size, with real space around it.
+- The best-value item or the primary action bigger than its neighbors, with more padding and full
+  saturation (see [roblox-conventions.md](roblox-conventions.md#the-baseline)).
+- A reward shown as the item itself, large, in its rarity color and frame, rather than described.
+- Depth on the primary button: a contrasting container, a highlight, a shadow, a gradient.
 - A death screen or round end that owns the screen for its moment, then gets out of the way.
-- A rare drop reveal that lands as a moment, not a log line.
+- A rare drop reveal or tier claim that lands as a staged moment (build-up, reveal, settle) the
+  player can skip, not a log line (see
+  [roblox-conventions.md](roblox-conventions.md#feedback-and-reward-moments)).
 
 **Time is a limit.** A moment on the HUD while the player can still act must finish before their
 next action matters, and never cover the screen center. Moments while the player cannot act (a

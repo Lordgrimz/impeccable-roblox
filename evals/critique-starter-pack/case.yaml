@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: critique-starter-pack
+plugins:
+  - ../../plugin
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A written critique of the Starter Pack offer in src/client/UI/StarterPackOffer.luau, ranked P0 to P3 with file:line evidence. It treats the purchase problems as the worst: the "BUY BEFORE IT'S GONE!" pressure copy (P0 or P1), a countdown that restarts at zero so the deal never ends, and a Buy button that sits next to and looks like the Close button. It also finds the three-sentence paragraph and proposes pictures of the items instead, the light gray body text on the pale panel or its Light font weight (with a ratio or the font named), and the 20 by 20 close button. It changes no files.

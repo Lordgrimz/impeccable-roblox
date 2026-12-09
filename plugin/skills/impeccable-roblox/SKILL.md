@@ -1,10 +1,10 @@
 ---
 name: impeccable-roblox
-description: "Design judgment and proof for Roblox game UI: the HUD (health bar, cooldowns, round timer, currency, kill feed, minimap, touch buttons), menus, shops, tutorials, death and round-end screens, and in-world UI (BillboardGui nameplates, SurfaceGui signs). 15 commands shape, critique, polish, lay out, typeset, colorize, clarify, animate, adapt, onboard, distill, quiet, embolden, delight and document a screen, with a craft floor read before every UI edit, a lint script, and screenshot proof at phone, PC and console sizes and the largest text size. Use whenever a Roblox request is about how UI looks or feels: design, redesign, layout, spacing, polish, critique, review, colours, fonts, text size, icons, UI motion, mobile, tablet or console layout, touch or gamepad UI, or someone says the UI looks bad, amateur, generic or cluttered or is hard to read. Works for React-Lua, Fusion, Vide, plain Instance code and Studio-built UI."
+description: "Design judgment and proof for Roblox game UI that fits a Roblox game and suits its young players, starting from the conventions players already know: the HUD (health, cooldowns, timers, currency, touch buttons), menus, shops, battle passes, offers, tutorials, death and round-end screens, and in-world UI (nameplates, SurfaceGui signs). 15 commands shape, critique, polish, lay out, typeset, colorize, clarify, animate, adapt, onboard, distill, quiet, embolden, delight and document a screen, with a craft floor read before every UI edit, a lint script, and screenshot proof on phone, PC and console and at the largest text size. Use whenever a Roblox request is about how UI looks or feels: design, redesign, layout, polish, critique, colours, fonts, text size, icons, UI motion, mobile or console layout, touch or gamepad UI, or the UI looks bad, amateur, generic, cluttered or hard to read. Works for React-Lua, Fusion, Vide, plain Instance code and Studio-built UI."
 user-invocable: true
 argument-hint: "[shape|critique|polish|layout|typeset|colorize|clarify|animate|adapt|onboard|distill|quieter|bolder|delight|document] [surface]"
 license: Apache-2.0
-version: 0.2.0
+version: 0.3.0
 ---
 
 # Roblox UI design
@@ -19,11 +19,38 @@ testing guidance if it has any.
 
 ## Core principles
 
-- **Name the screen's job first.** Who looks at it, in which moment of the round, and what they
-  must read or do within a second or two. Colours and fonts come after that sentence.
+Every rule serves one test: **the screen fits a Roblox game and suits kids.** Most age-checked
+Roblox players are under 18, and most play on phones. The baseline players know, the numbers and
+the sources are in [reference/roblox-conventions.md](reference/roblox-conventions.md).
+
+- **Name the screen's job first.** Who plays (age range), on what screen, in which moment of the
+  round, and what they must read or do within a second or two. Colours and fonts come after that
+  sentence. The kid test: a nine-year-old on a phone knows within seconds what the screen is and
+  what to press.
+- **Convention first, theme second.** Start from what players of this genre already know: the red X
+  in the corner, gray for disabled, a lock and a word for locked, the price in red when the player
+  cannot afford it. The game's world dresses that baseline with its palette, icon style, title font
+  and one signature detail. A theme never replaces a known structure: a battle pass stays a track
+  of reward cards, a shop a grid of items with prices, an offer a card with the item, price and Buy.
+- **Legible over pretty.** Roblox's own rule: "It's more important for your UI to be legible than
+  aesthetically pleasing." Text over the world or over art sits on a contrasting backing or has a
+  `UIStroke`. No thin or decorative fonts. Check it over the brightest and the darkest parts of the
+  world.
+- **Pictures before words.** Many players are young and skip reading. Icons with one-to-three-word
+  labels, the item or reward itself on screen, and every number next to a picture ("500" with a
+  coin icon). No paragraphs on a game screen; teach with arrows, outlines and dimming.
+- **Bright where it matters.** Saturated colour and bigger size go on the primary action, rewards,
+  rarity and currency; muted tones on the rest. Depth from strokes, highlights, gradients and
+  shadows is welcome. One thing per screen is loudest.
+- **Loud, clear feedback.** Every press shows (about 0.95 scale, and a sound where the project has
+  UI sounds). Rewards, purchases and level-ups are staged moments the player can skip. Medium juice,
+  not none and not extreme. Nothing idles behind text, and reduced motion keeps the meaning.
+- **Honest purchase UI.** No fake or restarting timers, no pressure copy, the price on the Buy
+  button, and Buy never next to or styled like Claim, Close or Play. These are bans (see
+  [purchase honesty](reference/roblox-conventions.md#purchase-honesty)).
 - **Finish the job.** No half states, no placeholder copy, no "style it later".
-- **Scale ambition to the mode** (below). On the HUD, ambition is precision and restraint. On menus,
-  the shop and dramatic moments, commit to a point of view.
+- **Scale ambition to the mode** (below). The HUD is readable at a glance and out of the way.
+  Persuade and Experience surfaces are big, bright and celebratory, within the conventions.
 - **Refinement preserves; redesign replaces.** A refinement keeps the current look, copy and
   behaviour outside its scope. A redesign keeps the game's rules and copy, treats the old look as
   evidence, and goes through `shape`. Never split the difference by polishing a look you mean to drop.
@@ -39,9 +66,9 @@ The mode names what success looks like on a surface. Pick it per surface, not pe
 | Mode | Typical surfaces | What wins |
 |---|---|---|
 | **Operate** | the in-round HUD: health bar, ammo or ability cooldowns, round timer, currency counter, kill feed, minimap, touch ability buttons (Sprint, Dash, Jump) | speed and readability over style; the player is playing, not looking at UI |
-| **Persuade** | main menu, shop, Robux offers, game pass screens | the player decides and acts; the design is the pitch |
-| **Read** | tutorial, help, rules, settings, patch notes | the player understands; structure and plain words first |
-| **Experience** | death screen, round end, level up, rare drop reveal | the moment leads; UI gets out of the way |
+| **Persuade** | main menu, shop, battle pass, Robux offers, event banners, game pass screens | the player sees the item and its price and acts; big, bright and honest |
+| **Read** | tutorial, help, rules, settings, patch notes | the player understands; pictures, structure and plain words first |
+| **Experience** | death screen, round end, level up, rare drop reveal, reward claim | the moment leads: staged and skippable, celebratory when it is a win; UI never hides it |
 
 In-world UI (overhead nameplates and health bars, SurfaceGui signs, shop kiosks, custom interaction
 prompts) is not a fifth mode. It serves the surface it belongs to and follows
@@ -58,7 +85,8 @@ prompts) is not a fifth mode. It serves the surface it belongs to and follows
    players are the standard.
 3. **`.ui-check`**, if present: it names the UI folders (`paths`) and the theme module (`theme`).
    Without it, find the UI folders yourself; `document` can write the file.
-4. Load the command's reference from the table below.
+4. Load the command's reference from the table below. For `shape`, `critique` or any new surface,
+   read [reference/roblox-conventions.md](reference/roblox-conventions.md) first.
 5. Read [reference/craft-floor.md](reference/craft-floor.md) immediately before any UI edit, even a
    one-line colour change. Skip it for planning-only work.
 
@@ -89,8 +117,10 @@ is unverified, so decide it as its own task, not inside a design task.
 | `delight [surface]` | Personality and memorable touches | [reference/delight.md](reference/delight.md) |
 | `document` | Read the UI code and write `DESIGN.md` (and `.ui-check`) recording the current look | [reference/document.md](reference/document.md) |
 
-Always-on references: [reference/craft-floor.md](reference/craft-floor.md) (before every edit) and
-[reference/world-ui.md](reference/world-ui.md) (any SurfaceGui or BillboardGui).
+Always-on references: [reference/roblox-conventions.md](reference/roblox-conventions.md) (before
+`shape`, `critique` and any new surface), [reference/craft-floor.md](reference/craft-floor.md)
+(before every edit) and [reference/world-ui.md](reference/world-ui.md) (any SurfaceGui or
+BillboardGui).
 
 Not covered: UI performance belongs to the project's performance guidance; hardening (empty,
 loading, error, disabled states) is part of `polish`.
@@ -129,4 +159,7 @@ The report names what was captured, on which devices, and what stayed unproven.
 
 Sources: a Roblox port of Impeccable 4.13.1 (Apache-2.0; see `NOTICE.md` at the repo root), Roblox
 Creator Docs (ScreenGui, GuiService, UserInputService, UIStroke, TextLabel, SurfaceGui,
-BillboardGui) and Roblox's `rbx-device-simulator-lua` skill.
+BillboardGui), Roblox's game-design docs (ui-ux-design, design-for-roblox, monetization,
+season-pass-design, onboarding-techniques, accessibility), the Xbox Accessibility Guidelines and
+Roblox's `rbx-device-simulator-lua` skill. Full list in
+[reference/roblox-conventions.md](reference/roblox-conventions.md#sources).

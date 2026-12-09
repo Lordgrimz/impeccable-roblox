@@ -47,8 +47,23 @@ findings came from a search because the script did not run.
 Each line is a check on what renders, not an intention. Run them together in one look at each
 capture from the capture set in [adapt.md](adapt.md#the-capture-set).
 
-- **Job.** You can say in one sentence what this screen is for and what the player reads first. If
-  everything has equal weight, nothing does.
+- **Job.** You can say in one sentence what this screen is for, who plays it (age range) on what
+  screen, and what the player reads first. If everything has equal weight, nothing does.
+- **The kid test.** Look at the phone capture as a nine-year-old would: within a few seconds it is
+  clear what the screen is and what to press, without reading a sentence (see
+  [roblox-conventions.md](roblox-conventions.md#the-test)).
+- **Pictures before words.** Count the words a player must read on the main path and say the count
+  in the report. Labels are one to three words with an icon, the item or reward itself is pictured,
+  and every number sits next to a picture ("500" with a coin icon). Cut toward icons and short
+  labels until the count stops falling without losing meaning.
+- **Conventions.** Check the surface against
+  [the baseline](roblox-conventions.md#the-baseline): Close is a red X in the panel's top-right
+  corner, disabled is gray, locked is a lock and a word, an unaffordable price is red, Robux prices
+  use the Robux icon. A known structure (shop grid, battle pass track, offer card) is still that
+  structure under the theme.
+- **Text size.** Text a player must read is at least `TextSize` 18 on phone and PC and 26 at 1080p
+  on console, and nothing a player must read is below 14 (see
+  [the numbers](roblox-conventions.md#numbers)).
 - **Contrast over the world.** HUD text floats over a moving 3D scene, so no single background
   exists. Text that must be read mid-round gets a `UIStroke` (Contextual) or a backing panel. Check
   it against the brightest and the darkest spot on the map, not one lucky frame. Body text aims at
@@ -70,15 +85,23 @@ capture from the capture set in [adapt.md](adapt.md#the-capture-set).
 - **Fit.** Sum widths, gaps, padding and stroke thickness; the content fits its parent at the
   smallest viewport. Text fits at the largest PreferredTextSize (`TextFits` is true, nothing clipped).
 - **Spacing.** Tight inside a group, clearly larger between groups, from one spacing scale.
-- **Type.** One family (Builder Sans unless `DESIGN.md` chose another) with clear steps in size and
-  weight from a small scale. No `TextScaled` on ScreenGui text: it ignores the player's
-  PreferredTextSize.
+- **Type.** Builder Sans for body text (unless `DESIGN.md` chose another), with clear steps in size
+  and weight from a small scale. A heavy display face from Roblox's font library for titles, alerts
+  and currency is a normal choice. No thin, light or decorative weights on anything a player must
+  read. No `TextScaled` on ScreenGui text: it ignores the player's PreferredTextSize.
 - **Insets.** Tapped or read UI sits inside `CoreUISafeInsets`. Nothing sits under the topbar
   (`GuiService.TopbarInset`), the thumbstick zone (bottom left) or the jump button (bottom right).
 - **Input parity.** Touch, gamepad, keyboard and reduced motion each get equivalent feedback. A
   hover-only cue does not exist for touch or gamepad.
-- **Motion.** One authored moment per surface at most; everything else is quick feedback. Exits
-  faster than entrances. Reduced motion keeps the meaning (see [animate.md](animate.md)).
+- **Press feedback.** Every pressable control shows a pressed state the player cannot miss (about
+  0.95 scale on an inner frame, so the hit area stays still), on touch, click and gamepad select
+  alike, and plays a sound where the project has UI sounds.
+- **Motion.** Feedback is loud and clear: every press shows, and currency and XP count up. Rewards,
+  purchases and level-ups are staged moments (build-up, reveal, settle) that one press skips, and
+  they play after the server confirms. Juice at medium strength, not none and not extreme. Nothing
+  idles or sparkles behind text. Exits faster than entrances. Reduced motion keeps the meaning: a
+  fade instead of a move, durations to zero (see [animate.md](animate.md) and
+  [feedback and reward moments](roblox-conventions.md#feedback-and-reward-moments)).
 - **The parts you did not draw.** Roblox draws the gamepad selection ring, the topbar, chat, the
   player list, the thumbstick and the jump button. They ship with the design too: theme the
   selection look (`SelectionImageObject`) from the tokens, and lay out around the core UI rather
@@ -97,31 +120,50 @@ Screen scaffolds:
 - **Oversized shells.** A panel far larger than its content, or a bar at 75% of the screen width that
   turns into a billboard on a TV. Size to content, cap with `UISizeConstraint`, switch layout per
   `ViewportDisplaySize`.
-- Same-size cards of icon, heading and text as the whole structure. Nested panels inside panels.
-- **Ban:** a small label above a heading (an eyebrow or kicker). The heading carries itself.
+- Same-size cards of icon, heading and text as the whole structure. Nested panels inside panels. (A
+  shop's grid of item cards is a convention, with the best-value item bigger.)
+- **A theme that replaces a known structure.** A battle pass drawn as a map or a timeline, an offer
+  drawn as a ticket, a shop drawn as anything but items with prices. The theme dresses the structure
+  (see [roblox-conventions.md](roblox-conventions.md#the-baseline)); it never replaces it.
+- A sentence-length kicker above a heading. A one-to-three-word tag ("LIVE EVENT", "NEW") is a game
+  convention and fine.
+- **Paragraphs on a game screen.** Outside Read surfaces, a sentence is the most a player reads.
+  Show the item, the reward or the action instead.
 - A modal for something that needs neither interruption nor protected focus. Mid-round, almost
   nothing does.
 - Section numbers (01, 02, 03) unless the order is information the player needs.
 
+Purchase UI:
+
+- Fake urgency and pressure copy: timers that restart or never end, permanent "sales", "BUY BEFORE
+  IT'S GONE!", "LAST CHANCE". Use accurate, server-driven time left and Roblox's neutral wording
+  ([purchase honesty](roblox-conventions.md#purchase-honesty)). **Ban.**
+- Buy next to, or styled like, Close, Claim or Play. Buy has its own colour and place, with the
+  price on the button. **Ban.**
+
 Surface habits:
 
-- Gradient text (`UIGradient` on a label) as emphasis. Use size or weight.
-- Glow, blur and glass as decoration rather than as a named effect the direction chose.
-- A coloured bar down one side of a rounded panel to mark state. Use a full `UIStroke`, a tint, or a
-  leading icon or label.
-- Hard offset drop shadows (a black copy of the frame shifted a few pixels) outside a direction that
-  chose them.
-- The thick black outline, bubbly font and saturated gradient button of a generic simulator game,
-  unless `DESIGN.md` chose it.
+- Gradient text (`UIGradient` on a label) as emphasis on body or labels. On a large title it is
+  fine with a `UIStroke` and a contrast ratio checked at the gradient's lightest and darkest stop.
+- Thin or light fonts, and low-contrast minimalism over the world: pale text on pale panels, no
+  stroke, no backing. Legible beats pretty.
+- Hover-only explanations. Touch and gamepad have no hover; the explanation shows on the screen or
+  on select.
+- Effects or idle motion behind text: particles, shine sweeps, pulsing glows or spinning rays under
+  anything the player must read.
 - Emoji or Unicode symbols standing in for icons. They render differently per platform. Icons are
-  drawn images, one family, one stroke weight.
-- **A style pasted over unrelated art.** A look copied from another game or a template that ignores
-  this game's world and the incumbent `DESIGN.md`.
-- A legacy face (Gotham, Arial, SourceSans) as the game's voice. Builder Sans is the floor; a display
-  face from Roblox's font library for Persuade or Experience surfaces is a direction choice made in
-  `shape`, never the closest-looking font picked by habit.
+  drawn images, one family, one stroke weight. (The Robux icon drawn by Roblox's own fonts is the
+  convention for Robux prices; see [the baseline](roblox-conventions.md#the-baseline).)
+- **A look copied from one specific game.** Its panels, icons and fonts lifted whole, ignoring this
+  game's world and the incumbent `DESIGN.md`. Genre conventions players share are not copying;
+  [fashion such as thick strokes and cartoon title fonts](roblox-conventions.md#fashion-not-rules)
+  is allowed.
+- A legacy face (Gotham, Arial, SourceSans) as the game's voice. Builder Sans is the floor for body
+  text; a heavy display face from Roblox's font library for titles is a normal choice, never the
+  closest-looking font picked by habit.
 - Dark or light picked by habit. Pick from the scene: a phone in daylight, a TV across a dark room.
 - Decorative symbols tied to militarism, supremacy or hate movements, whatever the theme. **Ban.**
 
 The floor holds the mechanics; it never picks the direction. With every check green, spend the
-effort on the direction in `DESIGN.md`, and when torn between refined and committed, commit.
+effort on the dressing in `DESIGN.md`. When torn between two choices, pick the one a nine-year-old
+on a phone reads faster.

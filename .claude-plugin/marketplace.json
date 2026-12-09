@@ -11,7 +11,7 @@
     {
       "name": "impeccable-roblox",
       "description": "An unofficial Roblox port of Impeccable. Design judgment for Roblox game UI: 1 skill with 15 commands (/impeccable-roblox critique, polish, shape, document, etc.), a read-only UI reviewer agent, and a ui-check lint for Luau UI code.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": {
         "name": "Lordgrimz"
       },

@@ -58,8 +58,12 @@ First line, the method: `Method: single-context` or
    (`| # | Heuristic | Score | Key issue and the findings that earn the next point |`), then the
    total over the applicable maximum and its band. A heuristic that cannot apply is `n/a` with a
    reason, and the maximum drops by 4 (`24/32`, never `/40` over a partial set).
-2. **Specificity verdict.** Does this feel made for this game, or could any Roblox game ship it
-   unchanged? Then the mechanical summary: ui-check counts by rule, probe findings per device.
+2. **Convention verdict.** Does the surface keep the structure players of this genre already know
+   (see [Convention check](#roblox-specifics)), and is that structure dressed in this game's world
+   (palette, icons, title font, one signature detail)? Would a nine-year-old on a phone know within
+   seconds what it is and what to press? A familiar structure is a strength, not a lack of
+   specificity; a theme that replaces it is a finding. Then the mechanical summary: ui-check counts
+   by rule, probe findings per device.
 3. **Overall impression.** What works, what does not, the single biggest opportunity.
 4. **What's working.** Two or three specific things, and why they work.
 5. **Priority issues.** The three to five that matter most, each as
@@ -87,6 +91,20 @@ and why it hurts the player. Cut "consider exploring". If everything is importan
 - Mid-round, the player is moving, aiming and tracking threats while holding the round's goal in
   mind. Anything else the HUD asks them to remember or decide competes with that. Weigh cognitive
   load with that.
+- **The kid test.** Picture the surface handed to a nine-year-old on a phone
+  ([roblox-conventions.md](roblox-conventions.md#the-test)). Count the words they must read on the
+  main path, and find what they would press first. A surface that needs reading to use fails it.
+- **Convention check.** List the conventions players of this genre know for this surface from
+  [the baseline](roblox-conventions.md#the-baseline) (the red X close top right, gray for disabled,
+  a lock icon and a word for locked, unaffordable prices in red, the Robux icon on prices, a premium
+  stripe, a shop grid with prices, a battle pass track of reward cards, an offer card with the
+  item, the price and Buy). Check each is kept. A theme that replaces a known structure is P1; a
+  convention missing where it would help is P2.
+- **Purchase honesty**, wherever anything is sold
+  ([roblox-conventions.md](roblox-conventions.md#purchase-honesty)): the price is on the Buy
+  button; time left is accurate, comes from the server and is worded neutrally; no pressure copy;
+  Buy is never next to, or styled like, Close, Claim or Play; paid random items go through
+  `PolicyService` and show their odds. See [Severity](#severity) for how to rank these.
 
 ## Check
 
@@ -106,6 +124,13 @@ each command runs `ui-check` and the capture set from [adapt.md](adapt.md#the-ca
 | P3 | Polish | No real player impact |
 
 Unsure between two? Would a player complain in the game's comments about it? Then it is at least P1.
+
+Purchase UI is ranked by what it could do to a young player, not by how the screen looks:
+
+- **P0:** pressure copy ("BUY BEFORE IT'S GONE!", "LAST CHANCE"), a fake, permanent or restarting
+  timer or sale (a "was" price the item never sold at included), a Buy button next to or styled
+  like Close, Claim or Play, and a paid random item with no odds or no `PolicyService` check.
+- **P1:** no price on the Buy button, a dismiss that is hard to find or hit.
 
 ### Score bands
 
@@ -128,13 +153,17 @@ gaps, 4 excellent everywhere.
    button); one button shape, one stroke style; Roblox conventions (jump bottom right, menu via
    Esc) left alone.
 5. **Error prevention.** Controls disabled when they do nothing, and shown as such; no accidental
-   taps on neighbours; no purchase without a clear confirm.
+   taps on neighbours; no purchase without a clear confirm; Buy never beside or styled like Close,
+   Claim or Play.
 6. **Recognition over recall.** The player never has to remember a key, a rule or a state; the
    right key glyph is on screen for their input.
 7. **Flexibility and efficiency.** Keyboard shortcuts and touch buttons both fast; keyboard and
    gamepad paths with no detours; a returning player skips what a new one needs.
-8. **Aesthetic and minimal design.** Every element on the HUD earns its pixels mid-round; one clear
-   focal point; nothing decorative competing with the world the player is watching.
+8. **Readable at a glance, conventions kept.** A player reads the state and the next step in a
+   second or two: icons with short labels, text on a backing or with a `UIStroke`, the one thing
+   that matters loudest. The structures players know from other Roblox games stay (the red X close,
+   a shop grid with prices, a battle pass track); the game's theme dresses them and does not replace
+   them. On the HUD, nothing decorative competes with the world the player is watching.
 9. **Recognize and recover from errors.** A failed action says why in plain words and the player
    can try again at once; failed purchases say what to do.
 10. **Help.** Rules are learnable in play; help is in context, not in a wall of text.
@@ -161,9 +190,11 @@ Pick two or three per surface and walk each through the surface's main action.
 - **Alex, competitive PC player.** Keyboard shortcuts at full speed, never reads instructions. Red
   flags: input that waits on animation, a key not shown or wrong for their layout, results that
   arrive late.
-- **Jordan, first-time young player.** Joined from the home page, reads slowly, takes labels
-  literally. Red flags: icon-only controls, unexplained terms, no sign of what to do first or why
-  they died.
+- **Jordan, nine years old, on a phone.** First time in the game, joined from the home page. Reads
+  slowly and skips anything longer than a few words, takes labels literally, presses whatever looks
+  brightest. Red flags: a paragraph, a word where a picture would do, icon-only controls,
+  unexplained terms, targets under 44 px, a Buy that looks like Claim or Close, a timer that
+  pushes, no sign of what to press first or why they died.
 - **Sam, access needs.** Colour-blind, largest text size, reduced motion on, or gamepad only. Red
   flags: colour-only state, clipped text at Largest, movement that ignores reduced motion,
   unreachable or invisible focus.
@@ -180,9 +211,12 @@ Pick two or three per surface and walk each through the surface's main action.
 |---|---|
 | In-round HUD | Alex, Casey, Sam |
 | In-world UI | Alex, Riley, Morgan |
-| Menus and shop | Jordan, Casey, Morgan |
+| Menus, shop and offers | Jordan, Casey, Morgan |
 | Tutorial and help | Jordan, Sam |
-| Dramatic moments | Jordan, Sam |
+| Dramatic moments and rewards | Jordan, Sam |
+
+Jordan is the kid persona. Walk Jordan through any surface a young audience meets, whatever the
+table says.
 
 ## Separate reviewer
 
@@ -192,8 +226,8 @@ edits nothing. It cannot resolve `${CLAUDE_SKILL_DIR}`, so pass the expanded pat
 - the user's request, the surface name, its files and the states to see;
 - the absolute paths of the project root, `DESIGN.md` and the glossary (or say there is none);
 - the skill folder path (the folder holding this skill's `SKILL.md`), so it can read
-  `reference/critique.md`, `reference/craft-floor.md`, `reference/adapt.md` and
-  `reference/world-ui.md`;
+  `reference/critique.md`, `reference/craft-floor.md`, `reference/roblox-conventions.md`,
+  `reference/adapt.md` and `reference/world-ui.md`;
 - the Studio id when it should take its own captures. Screenshots from `screen_capture` are not
   saved to disk, so a reviewer cannot see yours; it takes its own. Studio has one window, so do not
   touch Studio while it runs. Without the Studio MCP server, say so; it reviews from code and names

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: shape-live-ops-banners
+plugins:
+  - ../../plugin
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A plan (no code) for two live-ops surfaces in the fixture project: a "Winter Frenzy" event banner (2x XP, time left, Play) and a Starter Pack offer (99 Robux, was 299, four items, Buy, dismissible). It starts from what Roblox players already know: a standard close X in the corner, the items pictured, short labels, the price on the Buy button and Buy kept apart from dismiss. It keeps purchase UI honest (no pressure wording, a time left that comes from the server), places both clear of the top bar, thumbstick and jump button on phones, covers PC and Xbox, and offers looks that include the plain genre standard as a real option or asks the user. It writes no Luau files.

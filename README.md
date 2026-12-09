@@ -7,7 +7,19 @@ commands, a read-only UI reviewer agent, and `ui-check`, a lint script for Luau 
 It is an unofficial Roblox port of [Impeccable](https://github.com/pbakaus/impeccable) by Paul
 Bakaus. The name says where the design judgment comes from; the plugin is not made, endorsed or
 sponsored by the Impeccable project or by Roblox Corporation. Before 0.2.0 it was called
-`roblox-ui-design`.
+`roblox-ui-design`. Since 0.3.0 its rules come from Roblox's own design guidance and game-UX
+research rather than Impeccable's web taste (see [CHANGELOG.md](CHANGELOG.md)).
+
+## What good looks like
+
+A good screen **fits a Roblox game and suits kids.** Nearly three in four of Roblox's age-checked
+daily users are under 18, and most players are on phones, so the skill starts from what players already know from other Roblox games (a red X to
+close, a shop grid with prices, a battle pass track of reward cards) and dresses it in the game's
+own palette, icons and title font. Text is legible over the world, pictures and short labels come
+before sentences, bright color goes on the one thing that matters, every press gets clear feedback,
+and purchase screens never push. The check: hand the screen to a nine-year-old on a phone, and
+within seconds they know what it is and what to press. The conventions, numbers and sources are in
+[roblox-conventions.md](plugin/skills/impeccable-roblox/reference/roblox-conventions.md).
 
 ## Install
 
@@ -39,9 +51,9 @@ and UI built in Studio.
 | `polish` | Final pass: drift from `DESIGN.md`, every state, edge cases, finish |
 | `layout` | Spacing, alignment, layout owners, visual hierarchy |
 | `typeset` | Fonts, type scale, text sizing and fitting |
-| `colorize` | Purposeful colour, state colour, contrast over the 3D world |
-| `clarify` | Labels, messages and UI copy in the game's own terms |
-| `animate` | Motion that carries feedback and state; reduced motion |
+| `colorize` | Bright colour where it matters, state colour, contrast over the 3D world |
+| `clarify` | Short labels, messages and honest purchase copy in the game's own terms |
+| `animate` | Press feedback, staged reward moments, motion that carries state; reduced motion |
 | `adapt` | Phone, tablet, PC and console; touch, gamepad and keyboard; the capture set |
 | `onboard` | First-run teaching, empty states, the first round |
 | `distill` | Strips a surface to what the player needs |
@@ -114,7 +126,7 @@ says that the capture set was not taken.
 
 ## Evals
 
-The `evals/` folder holds three eval cases with a small fixture project. From the repository root:
+The `evals/` folder holds five eval cases with a small fixture project. From the repository root:
 
 ```
 claude plugin eval . --scaffold --allow-tools Bash Write Edit
@@ -132,7 +144,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). `bash tests/run.sh` tests `ui-check` and
 
 Based on [Impeccable](https://github.com/pbakaus/impeccable) 4.13.1 (Apache-2.0),
 which credits its start to Anthropic's `frontend-design` skill. Roblox facts were checked against
-[Roblox Creator Docs](https://create.roblox.com/docs).
+[Roblox Creator Docs](https://create.roblox.com/docs); the few that no docs page confirms are marked
+unverified in the text.
 
 Licensed under the Apache License 2.0: see [LICENSE](LICENSE). Attribution and the list of changed
 files are in [NOTICE.md](NOTICE.md).

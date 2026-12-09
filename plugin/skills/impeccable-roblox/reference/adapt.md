@@ -21,20 +21,26 @@ is rethinking the surface for each context, not scaling it.
    Write down, per target, what must change: what no longer fits, what no longer works (hover on
    touch, tap targets on a TV), what is wrong for the platform.
 3. **Restructure per display size.** Switch layouts, do not only scale. 75% of the width is a thumb
-   bar on a phone and a billboard on a 4K TV. Small: fewer, larger things, nearer the thumbs. Medium:
-   the reference layout. Large: the same content at couch distance, larger type, nothing in the
-   outer 5% where TVs crop (overscan).
+   bar on a phone and a billboard on a 4K TV. Small: fewer, larger things, nearer the thumbs; about
+   five or six controls visible at once, menus one or two levels deep. Medium: the reference layout.
+   Large: the same content at couch distance (8 to 10 feet), with phone-like density rather than
+   desktop density, larger type, any control reachable in six presses or fewer from edge to edge,
+   and nothing in the outer 5% where TVs crop (overscan). Numbers and sources:
+   [roblox-conventions.md](roblox-conventions.md#numbers).
 4. **Place around Roblox's own UI.** Read-or-tap UI uses `ScreenInsets = CoreUISafeInsets` (the
    default). `None` is only for full-bleed backgrounds. `DeviceSafeInsets` ignores Roblox's core UI.
-   `SafeAreaCompatibility` is legacy. The topbar reserves 58 px since 2024 (it was 36): read
+   `SafeAreaCompatibility` is legacy. The topbar reserves 58 px since 2024 (it was 36; the number
+   comes from Roblox's client code and is unverified in Creator Docs), so never hard-code it: read
    `GuiService.TopbarInset` (a `Rect`) and follow its changed signal, because it can read zero for
    the first frames and its height is 0 on Xbox.
 5. **Touch.** Keep bottom left (thumbstick) and bottom right (jump button) clear. Give touch-control
    placement one owner: if the project has a touch-layout module that places its buttons around the
    jump button, add new touch controls there, never with offsets in a component; if it has none,
-   keep every touch control's placement in one place rather than scattering offsets. Roblox sets no
-   minimum tap size; use 44 to 48 px as the outside standard and give fast, repeated controls more.
-   Act on touch-down when speed matters, and never rely on hover.
+   keep every touch control's placement in one place rather than scattering offsets. Roblox's
+   art-style tutorial asks for touch targets of at least 9 by 9 mm; in UI units, 44 px is the floor.
+   Primary actions get more, as do young players (about 2 by 2 cm for young children, NN/g) and
+   fast, repeated controls. Put primary touch actions near the thumbs, clear of the thumbstick and
+   jump zones. Act on touch-down when speed matters, and never rely on hover.
 6. **Gamepad.** When a menu opens, set `GuiService.SelectedObject` to its first control, and clear it
    on close. Mark the menu `SelectionGroup = true` and set `SelectionBehaviorUp/Down/Left/Right =
    Enum.SelectionBehavior.Stop` on its edges so focus cannot leave. Use `NextSelectionUp/Down/Left/
@@ -51,6 +57,21 @@ is rethinking the surface for each context, not scaling it.
    `Position`) covers the bottom of the screen and Roblox shifts UI to centre the focused box. iOS
    reports it late, Android can miss a row, and Studio reads about 28 px off.
 9. Hand off to `polish` when each context feels native.
+
+## Numbers
+
+The floors to design and check against. Sources and the reasoning behind each are in
+[roblox-conventions.md](roblox-conventions.md#numbers).
+
+| What | Floor |
+|---|---|
+| Text a player must read | 18 px or more on phone and PC; 26 px or more at 1080p on console (Large); nothing below 14 |
+| Contrast | 4.5:1 body text, 3:1 large text and icons, measured on the worst spot behind it |
+| Touch target | 44 px or more; at least 9 by 9 mm; larger for primary actions and young players |
+| Phone (Small) | about 5 to 6 controls visible at once; menus 1 to 2 levels deep |
+| TV (Large) | essentials out of the outer 5%; phone-like density; 6 presses or fewer edge to edge |
+| Topbar | read `GuiService.TopbarInset` or use `CoreUISafeInsets`; never a fixed number |
+| Jump button | 70 px when the viewport's short side is 500 px or less, else 120 px (Roblox's PlayerModule code; unverified in Creator Docs) |
 
 ## Roblox specifics
 
@@ -87,8 +108,9 @@ and disconnect when the UI goes away.
 
 - `PreferredInput` replaces `TouchEnabled` and `LastInputType` checks: touch Windows laptops report
   `TouchEnabled`, and `LastInputType` flickers. `ui-check` flags `TouchEnabled` as `touch-enabled`.
-- Size touch controls from the viewport's short side, as Roblox sizes its jump button. Use
-  `ViewportDisplaySize` for which layout, and the short side for touch control geometry.
+- Size touch controls from the viewport's short side, as Roblox sizes its jump button (see
+  [Numbers](#numbers)). Use `ViewportDisplaySize` for which layout, and the short side for touch
+  control geometry.
 - `UISizeConstraint` caps a panel's size; `UIAspectRatioConstraint` keeps a shape; `UIScale` scales
   a whole group but also scales strokes, and `UIStroke.BorderOffset` ignores `UIScale` (known bug).
 - A gamepad player sees no hover. Every hover cue needs a selected-state twin.

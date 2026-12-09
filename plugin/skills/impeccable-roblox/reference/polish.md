@@ -34,7 +34,7 @@ input, and still do your own pass.
 
 ### 3. Triage, in this order
 
-1. Broken or blocked tasks, misleading state, unreachable controls.
+1. Broken or blocked tasks, misleading state, unreachable controls, dishonest purchase UI.
 2. Missing empty, loading, error, locked and success states.
 3. Flow, hierarchy, device and design-system drift.
 4. Visual and motion inconsistencies.
@@ -50,7 +50,18 @@ Do not perfect one corner while the rest sits below the same bar.
   looks the same everywhere; every device in the capture set, not only the one on screen.
 - **Colour and icons.** Tokens, stable colour meanings, contrast in every state, one icon family.
 - **Interaction.** Default, pressed, selected (gamepad), locked or disabled, and result feedback on
-  every control; motion coherent and quick, never added only to make polish visible.
+  every control. Every press shows it landed: a visible pressed state (about 0.95 scale, see
+  [animate.md](animate.md)) and, where the project has UI sounds, a sound. Motion coherent and
+  quick, never added only to make polish visible.
+- **Conventions.** Run the convention check from [critique.md](critique.md#roblox-specifics)
+  against [the baseline](roblox-conventions.md#the-baseline): close is the red X top right in the
+  same place on every panel, disabled is gray, locked is a lock icon plus a word, an unaffordable
+  price is red, Robux prices carry the Robux icon. Restore any the surface drifted from.
+- **Purchase honesty**, wherever anything is sold
+  ([roblox-conventions.md](roblox-conventions.md#purchase-honesty)): the price is on the Buy
+  button; time left comes from the server and is worded neutrally; no pressure copy; Buy is apart
+  from, and looks unlike, Close, Claim and Play; paid random items go through `PolicyService` and
+  show their odds. A failure here is fixed before anything else on the surface.
 - **Copy and code.** The game's terms, consistent capitalisation; remove debug prints, dead code
   and duplicated values; promote a value to a token only when it is reused.
 
@@ -68,7 +79,8 @@ Designs that work only with perfect data are not finished. Walk each:
   do, near where the player acted, in plain words. Never show success before the server confirms.
 - **Locked and disabled.** An ability on cooldown, an action the server blocks for now, an item not
   yet unlocked. Show it with more than colour: a fill or ring draining, a label, an icon, reduced
-  contrast. Say why when it is not obvious.
+  contrast. Disabled is gray; locked is a lock icon plus a word, not only gray. Say why when it is
+  not obvious.
 - **Dead and respawning.** UI survives respawn (`ResetOnSpawn = false`); state tied to the old
   character resets; animations restart cleanly.
 - **Extremes.** Display names at 20 characters, eight kills in a second, the server full, the
@@ -113,4 +125,5 @@ e("TextLabel", {
 Run `bash "${CLAUDE_SKILL_DIR}/scripts/ui-check.sh" <changed files>` until it prints nothing (or
 only reasoned allow comments), then the project's formatter, linter and type checker if it uses
 them, then the capture set from [adapt.md](adapt.md#the-capture-set) with the surface shown in its
-hardest states. Report which critique findings were closed and which stay open.
+hardest states. Report which critique findings were closed and which stay open, and the result of
+the convention check and, where anything is sold, the purchase honesty check.

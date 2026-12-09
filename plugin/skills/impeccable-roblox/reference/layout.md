@@ -11,7 +11,8 @@ Turn what matters most on a screen into where things sit, how they group, and ho
 Scale it by surface mode. **Operate** (the in-round HUD) wants a predictable structure that stays
 out of the world's way: the center of the screen belongs to the crosshair, the target or whatever
 the player is watching. **Read** (tutorial, help) wants a calm single column. **Persuade** and
-**Experience** may break symmetry when the moment earns it. Layout changes structure inside the
+**Experience** lead with size: the primary action, the best-value item or the reward is clearly
+bigger, and they may break symmetry when the moment earns it. Layout changes structure inside the
 current look. A new look belongs to [shape.md](shape.md) and `DESIGN.md`. In-world UI (nameplates,
 SurfaceGui signs, kiosks) follows [world-ui.md](world-ui.md).
 
@@ -24,7 +25,8 @@ SurfaceGui signs, kiosks) follows [world-ui.md](world-ui.md).
    - **Grouping.** Are related items close and unrelated items apart, or do frames and strokes
      make up for weak spacing?
    - **Rhythm.** Do tight and wide gaps alternate on purpose, or is one gap repeated everywhere?
-   - **Density.** Does each corner hold only what a player needs mid-round?
+   - **Density.** Does each corner hold only what a player needs mid-round? Count the controls
+     visible at once on a phone.
    - **Extremes.** Long display names, a full kill feed, the largest text size, a small phone.
 3. Write a spatial thesis: the primary path, what groups, what leads, the spacing rhythm, and how
    the structure changes between Small, Medium and Large viewports and between inputs.
@@ -37,6 +39,21 @@ SurfaceGui signs, kiosks) follows [world-ui.md](world-ui.md).
 7. Take the screenshots again and fix what one look shows before looking again.
 
 ## Roblox specifics
+
+**Hierarchy by size.** The thing the screen exists for is the biggest thing on it. In a shop, the
+best-value item is bigger, with more padding, than its neighbors (Roblox's
+[ui-ux-design](https://create.roblox.com/docs/production/game-design/ui-ux-design) guidance). On a
+panel, the primary action is the largest button, and a tertiary action (Close, Back, a filter) is
+much smaller. Equal-sized cards with equal-sized buttons leave the player to guess.
+
+**Known positions.** Players hop between games, so keep the places they look: Close top-right on the
+panel, the price on the Buy button, a battle pass's final reward large at the track's end. See
+[roblox-conventions.md](roblox-conventions.md#the-baseline).
+
+**How much fits.** On a phone, about 5 to 6 controls visible at once, and menus at most 1 to 2
+levels deep; fold the rest into a menu. On a TV, keep a phone's density, not a desktop's: fewer,
+larger things for couch distance. A gamepad player should cross the screen edge to edge in at most
+6 presses. Values and sources in [roblox-conventions.md](roblox-conventions.md#numbers).
 
 **One owner per container.** A container is arranged by exactly one of: a `UIListLayout`, a
 `UIGridLayout`, or shared math in one module. Touch buttons near Roblox's jump button are a common
@@ -79,16 +96,19 @@ theme module, say so; `document` writes `DESIGN.md` from what the code already u
 
 **Screen size.** `GuiService.ViewportDisplaySize` (Small, Medium, Large) is the switch for a
 different layout, not a scaled copy of the desktop one. Touch controls placed next to Roblox's
-jump button keep the jump button's own sizing rule (short axis at most 500 px), so they stay in
+jump button keep the jump button's own sizing rule (70 px when the short axis is at most 500 px,
+else 120 px; read from Roblox's PlayerModule code, unverified in the docs), so they stay in
 proportion with it.
 
 **Safe areas and reserved space.**
 - Set `ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets` on any ScreenGui with things a player
   taps or reads. It keeps them clear of notches and Roblox's own buttons.
-- The topbar takes the top 58 px. Read `GuiService.TopbarInset` instead of hard-coding it, and
+- The topbar takes the top 58 px in the current client (from client code, unverified in the
+  docs). Read `GuiService.TopbarInset` instead of hard-coding it, and
   keep HUD elements out of that band, the top-left corner above all, where Roblox's menu button sits.
-- On phones the thumbstick owns the bottom-left and the jump button the bottom-right. Only the one
-  module that owns the touch controls places anything near them.
+- On phones the thumbstick owns the bottom-left and the jump button the bottom-right. Primary touch
+  actions go near the thumbs, along the lower edges, but clear of both zones. Only the one module
+  that owns the touch controls places anything near them.
 - Keep the screen center clear during play. Put HUD elements far enough from center that they never
   cover what the player is aiming at or reading.
 
@@ -99,8 +119,10 @@ ScreenGuis, never both to fix one overlap.
 **Content-sized boxes.** `AutomaticSize` for anything holding text that grows (localization, large
 text), capped with `UISizeConstraint` so it cannot grow over the play area.
 
-**Touch targets.** Roblox sets no minimum tap size; use 44 to 48 px as the outside standard (see
-[adapt.md](adapt.md)). A small visible mark can sit inside a larger invisible `TextButton`.
+**Touch targets.** Roblox's art-style tutorial asks for at least 9×9 mm; use 44 as the floor in
+Roblox UI units, and larger for primary actions, since young children need about 2×2 cm (see
+[roblox-conventions.md](roblox-conventions.md#numbers) and [adapt.md](adapt.md)). A small visible
+mark can sit inside a larger invisible `TextButton`.
 
 **Anti-patterns.** A large panel around one small control. Offsets fighting a `UIListLayout`.
 Widths that ignore padding and stroke and clip the last child.
@@ -110,7 +132,8 @@ Widths that ignore padding and stroke and clip the last child.
 - Run `bash "${CLAUDE_SKILL_DIR}/scripts/ui-check.sh"` and fix or justify each finding. Then run the
   project's formatter, linter and type checker if it uses them (StyLua, selene, luau-lsp).
 - Take the capture set from [adapt.md](adapt.md#the-capture-set): phone, PC, console, and the largest text size.
-- In every shot: the primary element reads first, nothing overlaps Roblox's buttons or the topbar,
-  the screen center is clear during play, long display names and a full kill feed fit, and gamepad
-  selection moves in visual order.
+- In every shot: the primary element reads first and is the biggest, nothing overlaps Roblox's
+  buttons or the topbar, the screen center is clear during play, a phone shows no more than about 6
+  controls, long display names and a full kill feed fit, and gamepad selection moves in visual order
+  and crosses the screen in at most 6 presses.
 - Answer each item with a screenshot or a value, not a bare "yes". Then run [polish.md](polish.md).

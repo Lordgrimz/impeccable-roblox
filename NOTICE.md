@@ -27,6 +27,15 @@ Device Simulator, `DESIGN.md`, the project's glossary and `.ui-check`. Commands 
 merged, and game surfaces (the in-round HUD, in-world UI) were added. Nothing here calls Impeccable
 at runtime.
 
+Since 0.3.0 the port also departs from Impeccable's aesthetic defaults. Impeccable steers web UI
+away from the category look and toward restraint: neutral palettes, no drop shadows, outlines or
+gradients, no small tag labels, and one authored motion moment per surface. Roblox's own design
+guidance and game-UX research point the other way for games whose players are mostly young and on
+phones: follow genre conventions, put legibility before looks, show pictures before words, use
+bright color where it matters, give loud feedback, and keep purchase UI honest for minors. The skill
+now follows that guidance; the judgment it keeps from Impeccable is the method (name the job,
+review against a rubric, prove the result), not the web taste.
+
 ## Which upstream files each file adapts
 
 Paths here are relative to `plugin/skills/impeccable-roblox/` unless they start with `plugin/`.
@@ -44,6 +53,7 @@ Upstream paths are relative to `skills/impeccable/` in Impeccable 4.13.1 unless 
 | `reference/animate.md` | `reference/animate.md`, `agents/impeccable-motion-reviewer.md` |
 | `reference/document.md` | `reference/document.md` |
 | `reference/world-ui.md` | no single upstream file; uses the craft floor and Operate guidance above |
+| `reference/roblox-conventions.md` | new; no upstream file; from Roblox Creator Docs and game-UX research |
 | `plugin/agents/roblox-ui-reviewer.md` | `agents/impeccable-finish-reviewer.md` |
 | `templates/DESIGN.md` | new; no upstream file |
 | `scripts/ui-check.sh`, `scripts/ui-check-hook.sh` | new; no upstream file |
