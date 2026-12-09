@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: shape-death-screen
+plugins:
+  - ../../plugin
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A plan (no code) for a death screen in the fixture project. It names the screen's job before any visual choice, gives a different arrangement or behaviour for phone, PC and console including gamepad selection, drives the respawn countdown from a time the server owns, covers reduced motion and the player's text size, leaves the look to the user, and fits around the existing death effect (the world desaturating in DeathEffect.luau). It writes no Luau files.

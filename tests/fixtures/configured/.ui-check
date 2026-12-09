@@ -1,0 +1,4 @@
+# ui-check config for the test fixture
+paths = ui   # only this folder
+theme = ui/Palette.luau
+hook = on

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: critique-hud
+plugins:
+  - ../../plugin
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A written critique of the HUD in the fixture project, grounded in the real component files with file:line evidence. It opens with a short fix-first list, ranks findings P0 to P3, and covers the Roblox-specific problems planted in the code: a toggle shown by color alone, legacy Gotham fonts, TouchEnabled used to pick the layout, a timer under the topbar with safe-area insets turned off, TextScaled ignoring the player's text size, and Dash and Sprint having no gamepad path. It says plainly that the HUD was not seen running, and it changes no files.

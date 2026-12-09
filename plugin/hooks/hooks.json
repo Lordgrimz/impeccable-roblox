@@ -1,0 +1,18 @@
+{
+  "description": "Runs ui-check on Luau UI files after Claude edits them. Turn off with hook = off in .ui-check or ROBLOX_UI_DESIGN_HOOK=0.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/skills/roblox-ui-design/scripts/ui-check-hook.sh\"",
+            "timeout": 10,
+            "statusMessage": "Checking Roblox UI conventions"
+          }
+        ]
+      }
+    ]
+  }
+}

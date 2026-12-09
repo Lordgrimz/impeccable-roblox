@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: shellcheck plugin/skills/roblox-ui-design/scripts/*.sh tests/*.sh
+      - name: JSON is valid
+        run: |
+          for file in .claude-plugin/marketplace.json plugin/.claude-plugin/plugin.json plugin/hooks/hooks.json; do
+            jq empty "$file" && echo "ok: $file"
+          done
+      - name: Relative Markdown links
+        run: bash tests/check-links.sh
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: ui-check and hook tests
+        run: bash tests/run.sh
+      - name: ui-check and hook tests on macOS bash 3.2
+        if: runner.os == 'macOS'
+        run: /bin/bash tests/run.sh

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: fix-sprint-button
+plugins:
+  - ../../plugin
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  An updated src/client/UI/SprintButton.luau that keeps sprint's behaviour (the SetSprinting remote, the Sprinting attribute, the TouchLayout position), matches DashButton's visual language, shows on and off by more than color with readable label contrast in both states, and uses current Roblox conventions (Builder Sans, PreferredInput, UIStroke instead of text stroke), with a report of what was not checked on devices.

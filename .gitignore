@@ -1,0 +1,14 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+*.log
+
+# Eval run output
+evals/results/

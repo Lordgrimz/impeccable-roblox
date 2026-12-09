@@ -1,0 +1,9 @@
+Rules.luau:6: legacy-font: Gotham/Arial font: use Builder Sans (Enum.Font.BuilderSans, BuilderSansBold, BuilderSansExtraBold, or Font.fromEnum)
+Rules.luau:7: text-scaled: TextScaled ignores the player PreferredTextSize setting: use a fixed TextSize from the type scale (world UI may allow it with a comment)
+Rules.luau:8: raw-color: raw color: read it from the theme module
+Rules.luau:9: touch-enabled: TouchEnabled says a touch screen exists, not what the player uses: use UserInputService.PreferredInput
+Rules.luau:10: text-stroke: legacy text stroke: use a UIStroke child (ApplyStrokeMode Contextual)
+Rules.luau:11: border-pixel: border drawn with BorderSizePixel: use a UIStroke child (BorderSizePixel = 0 is fine)
+Rules.luau:12: legacy-wait: legacy scheduler call: use task.wait, task.spawn or task.delay
+Rules.luau:29: legacy-wait: legacy scheduler call: use task.wait, task.spawn or task.delay
+Rules.luau:33: touch-enabled: TouchEnabled says a touch screen exists, not what the player uses: use UserInputService.PreferredInput
