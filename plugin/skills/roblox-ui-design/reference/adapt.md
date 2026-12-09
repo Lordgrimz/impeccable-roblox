@@ -167,6 +167,8 @@ local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local ONLY = "" -- a ScreenGui name to probe only that one; empty probes every enabled ScreenGui
+-- Roblox's own ScreenGuis; probed only when named in ONLY
+local ROBLOX_OWNED: { [string]: boolean } = { TouchGui = true, Chat = true, BubbleChat = true, Freecam = true }
 local playerGui = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
 if playerGui == nil then
 	return "NO PlayerGui"
@@ -187,7 +189,8 @@ local function shown(gui: Instance, root: Instance): boolean
 end
 local probed = 0
 for _, screen in playerGui:GetChildren() do
-	if screen:IsA("ScreenGui") and screen.Enabled and (ONLY == "" or screen.Name == ONLY) then
+	local wanted = if ONLY == "" then not ROBLOX_OWNED[screen.Name] else screen.Name == ONLY
+	if screen:IsA("ScreenGui") and screen.Enabled and wanted then
 		probed += 1
 		local origin, bounds = screen.AbsolutePosition, screen.AbsoluteSize
 		table.insert(lines, `gui={screen.Name} screen={bounds} insets={screen.ScreenInsets}`)
@@ -215,8 +218,10 @@ return table.concat(lines, "\n")
 
 - The probe checks ScreenGuis only. SurfaceGuis and BillboardGuis are world UI; judge them from
   captures (see [world-ui.md](world-ui.md)).
-- `PlayerGui` may also hold ScreenGuis the game did not make (whether Roblox's own touch controls
-  appear there is unverified). Lines under a ScreenGui you do not own are noise; set `ONLY` to
+- `PlayerGui` also holds Roblox's own ScreenGuis: `TouchGui` (the touch controls, on touch
+  devices), `Chat`, `BubbleChat`, and `Freecam` in Studio. The probe skips them, because their lines
+  are not the game's findings (the touch thumbstick frame always reports `OFFSCREEN`). Lines under
+  another ScreenGui you do not own, such as a third-party module's, are noise too; set `ONLY` to
   silence them.
 - Phone presets report `input=Enum.PreferredInput.Touch`, so phone captures prove the touch
   controls. The Xbox preset reports `KeyboardAndMouse` (no controller is connected): a console

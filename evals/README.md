@@ -17,6 +17,10 @@ From the repository root:
 claude plugin eval . --scaffold --allow-tools Bash Write Edit
 ```
 
+On Windows the eval runner cannot sandbox a shell, so it refuses every run that grants `Bash`.
+Use `--allow-tools Write Edit` there; the cases do not need a shell, but the skill then cannot run
+`ui-check` itself and says so.
+
 These are real, billed model runs: each case runs 3 times with the plugin and 3 times without it.
 Add `--case critique-hud` or `--runs 1` to run less. `--max-cost-usd 0` loads every case and runs
 nothing, which checks that the suite still parses.
@@ -29,6 +33,15 @@ nothing, which checks that the suite still parses.
 - `--scaffold` lets each case's `place-files.sh` copy its `files/` folder into the run's working
   directory. Without it the run starts in an empty folder.
 - Results go to `evals/results/`.
+
+## How graders see a run
+
+- Report checks use `focus: last_message`. `focus: trace` hands the judge a shortened transcript
+  with the middle cut out, which can drop the very edit or finding being graded.
+- Checks on a changed file use `focus: {source: file, path: ...}`, which shows its final content.
+  `files` lists only files created during the run, never edits to the fixture, so it cannot see a
+  rewritten `SprintButton.luau`.
+- "Must not edit" checks are `tool_used` graders with `min: 0`, `max: 0`, `arm: both`.
 
 ## Fixture
 

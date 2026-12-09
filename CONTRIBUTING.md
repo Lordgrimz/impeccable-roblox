@@ -21,6 +21,8 @@ and must run on macOS's bash 3.2: no `mapfile`, no associative arrays, no `jq` o
 claude plugin eval . --scaffold --allow-tools Bash Write Edit --runs 1
 ```
 
+On Windows, replace `--allow-tools Bash Write Edit` with `--allow-tools Write Edit`.
+
 Run the evals for any change to `SKILL.md`, a reference file or the reviewer agent.
 
 ## Roblox facts need a source

@@ -44,7 +44,10 @@ capture from the capture set in [adapt.md](adapt.md#the-capture-set).
 - **Contrast over the world.** HUD text floats over a moving 3D scene, so no single background
   exists. Text that must be read mid-round gets a `UIStroke` (Contextual) or a backing panel. Check
   it against the brightest and the darkest spot on the map, not one lucky frame. Body text aims at
-  4.5:1 against its backing, large text 3:1.
+  4.5:1 against its backing, large text 3:1. When you set or change a text or fill colour, compute
+  the ratio of the text against its own fill for every state with the `contrast` function in
+  [colorize.md](colorize.md) (ignore transparency and the world behind), and put the numbers in the
+  report, for example "label on fill: on 6.2:1, off 11.8:1". Do not estimate by eye.
 - **Colour is never the only signal.** Every state (ready, cooling down, locked, selected, low
   health, hit, miss) also changes shape, icon, text, fill level or outline thickness. A brighter or
   more opaque version of the same element is still colour: a disc that goes from dark to amber

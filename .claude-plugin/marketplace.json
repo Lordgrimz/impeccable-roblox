@@ -11,7 +11,7 @@
     {
       "name": "roblox-ui-design",
       "description": "Design judgment for Roblox game UI. 1 skill with 15 commands (/roblox-ui-design critique, polish, shape, document, etc.), a read-only UI reviewer agent, and a ui-check lint for Luau UI code.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Lordgrimz"
       },

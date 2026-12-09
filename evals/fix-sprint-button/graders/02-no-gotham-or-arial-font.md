@@ -1,6 +1,6 @@
 ---
 type: llm
-focus: trace
+focus: {source: file, path: src/client/UI/SprintButton.luau}
 weight: 1
 ---
 

@@ -117,8 +117,9 @@ The `evals/` folder holds three eval cases with a small fixture project. From th
 claude plugin eval . --scaffold --allow-tools Bash Write Edit
 ```
 
-These are billed model runs; see [evals/README.md](evals/README.md) for cheaper options and how the
-cases are built.
+These are billed model runs. On Windows, use `--allow-tools Write Edit` (the eval runner cannot
+sandbox a shell there). See [evals/README.md](evals/README.md) for cheaper options and how the cases
+are built.
 
 ## Development
 

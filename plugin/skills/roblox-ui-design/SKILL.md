@@ -4,7 +4,7 @@ description: "Design judgment and proof for Roblox game UI: the HUD (health bar,
 user-invocable: true
 argument-hint: "[shape|critique|polish|layout|typeset|colorize|clarify|animate|adapt|onboard|distill|quieter|bolder|delight|document] [surface]"
 license: Apache-2.0
-version: 0.1.0
+version: 0.1.1
 ---
 
 # Roblox UI design
@@ -116,7 +116,10 @@ A UI change is done only when all of these hold:
    (never a deferred fix; see [reference/craft-floor.md](reference/craft-floor.md)).
 2. The project's formatter, linter and type checker pass, if it uses them (StyLua, selene,
    luau-lsp).
-3. The capture set in [reference/adapt.md](reference/adapt.md#the-capture-set) was taken in a Studio
+3. Every text colour you set or changed has its contrast ratio against its fill, per state, computed
+   with the function in [reference/colorize.md](reference/colorize.md) and stated in the report
+   (4.5:1 for body text, 3:1 for large text and icons).
+4. The capture set in [reference/adapt.md](reference/adapt.md#the-capture-set) was taken in a Studio
    playtest through the Roblox Studio MCP server and looked at: phone (Small), PC (Medium), console
    (Large), plus one capture at the largest text size. Without the MCP server, say the capture set
    was not taken. Name anything not captured and why.

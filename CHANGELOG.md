@@ -6,6 +6,23 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-09
+
+### Fixed
+
+- The layout probe in `adapt.md` skips Roblox's own ScreenGuis (`TouchGui`, `Chat`, `BubbleChat`,
+  `Freecam`). On phones the touch thumbstick frame always reported a false `OFFSCREEN` finding.
+- Any change to a text or fill colour now has its contrast ratio computed per state and stated in
+  the report (craft floor and the proof list in `SKILL.md`).
+- `shape` no longer treats a look found only in the code as chosen: it names that look and leaves
+  keeping it or exploring new directions to the user. Its brief now says what a gamepad selects
+  first, or why nothing is selectable.
+- Eval graders judge the evidence they need: the final report (`last_message`), the final file
+  (`{source: file, path}`), or a `tool_used` check for "must not edit". Before, judges saw a
+  transcript with its middle cut out, and the "changed no files" checks could not fail.
+- The docs give the Windows eval command: the eval runner cannot sandbox a shell there, so use
+  `--allow-tools Write Edit`.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added
@@ -24,5 +41,6 @@ All notable changes to this project are recorded here. The format follows
 - Eval cases under `evals/`, tests for `ui-check` and the hook under `tests/`, and CI on Linux,
   macOS and Windows.
 
-[Unreleased]: https://github.com/Lordgrimz/roblox-ui-design/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Lordgrimz/roblox-ui-design/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Lordgrimz/roblox-ui-design/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Lordgrimz/roblox-ui-design/releases/tag/v0.1.0

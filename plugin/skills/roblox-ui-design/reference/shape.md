@@ -43,6 +43,12 @@ density and one signature detail; controls and layout stay the ones players alre
 Skip this inside an established look: inherit `DESIGN.md` and resolve only the new content,
 hierarchy, states and how the addition joins its neighbours.
 
+A look is established only when `DESIGN.md` records it as chosen. When the look you would inherit
+comes only from the code (a theme module, the neighbouring components, or a `DESIGN.md` that marks
+it incumbent), you have not been given a direction: name that look in the brief's Direction line
+and make it an open decision for the user, keep it or explore two or three directions with the
+steps below. Do not settle it yourself.
+
 For a new look:
 
 1. **Name the game's mechanism and scene in a sentence each.** Mechanism: the action the player
@@ -77,11 +83,15 @@ The smallest brief that lets someone build without inventing:
 
 1. **Job and player:** who arrives, in which moment and on which device, and the mode.
 2. **Outcome:** the main task or action and what success looks like.
-3. **Direction:** inherited from `DESIGN.md`, or the picked option and its signature detail.
+3. **Direction:** inherited from a `DESIGN.md` that records it as chosen; the look found in the
+   code, named and left open for the user (see step 3); or the picked option and its signature
+   detail.
 4. **Scope:** fidelity, which surfaces, what stays untouched, explicit anti-goals.
 5. **States and ranges:** real content ranges and every state that matters.
 6. **Interaction and layout:** hierarchy, where it sits relative to the HUD and core UI, input
-   paths for touch, gamepad and keyboard, feedback and transitions. Intent, not property values.
+   paths for touch, gamepad and keyboard, feedback and transitions. For gamepad, say what is
+   selected first (`GuiService.SelectedObject`) and how selection moves, or why nothing on the
+   surface is selectable. Intent, not property values.
 7. **Open decisions** a builder must not invent.
 
 Use three to five bullets when the task is settled; the full structure only for multi-surface or
