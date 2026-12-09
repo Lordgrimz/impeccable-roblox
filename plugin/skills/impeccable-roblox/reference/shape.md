@@ -137,5 +137,5 @@ With nobody to answer (a headless run), mark every assumption, return the brief 
 The brief was confirmed by the user, or its assumptions are marked. If mock-ups were captured, each
 was looked at and the sketches are not in the final diff. Shape changes no game code, so `ui-check`
 and the full capture set run when the brief is built, and a `shape`-led build ends with a finish
-review by the `roblox-ui-design:roblox-ui-reviewer` agent (see
+review by the `impeccable-roblox:roblox-ui-reviewer` agent (see
 [critique.md](critique.md#separate-reviewer)).

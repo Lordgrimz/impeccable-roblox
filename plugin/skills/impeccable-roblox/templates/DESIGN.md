@@ -1,6 +1,6 @@
 # Design System: <Game name>
 
-<!-- Template for /roblox-ui-design document. Replace every <placeholder>, delete every HTML
+<!-- Template for /impeccable-roblox document. Replace every <placeholder>, delete every HTML
 comment, and delete a subsection the game has nothing for rather than inventing values. Every value
 comes from the code and names its file. -->
 

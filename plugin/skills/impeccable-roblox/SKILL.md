@@ -1,10 +1,10 @@
 ---
-name: roblox-ui-design
+name: impeccable-roblox
 description: "Design judgment and proof for Roblox game UI: the HUD (health bar, cooldowns, round timer, currency, kill feed, minimap, touch buttons), menus, shops, tutorials, death and round-end screens, and in-world UI (BillboardGui nameplates, SurfaceGui signs). 15 commands shape, critique, polish, lay out, typeset, colorize, clarify, animate, adapt, onboard, distill, quiet, embolden, delight and document a screen, with a craft floor read before every UI edit, a lint script, and screenshot proof at phone, PC and console sizes and the largest text size. Use whenever a Roblox request is about how UI looks or feels: design, redesign, layout, spacing, polish, critique, review, colours, fonts, text size, icons, UI motion, mobile, tablet or console layout, touch or gamepad UI, or someone says the UI looks bad, amateur, generic or cluttered or is hard to read. Works for React-Lua, Fusion, Vide, plain Instance code and Studio-built UI."
 user-invocable: true
 argument-hint: "[shape|critique|polish|layout|typeset|colorize|clarify|animate|adapt|onboard|distill|quieter|bolder|delight|document] [surface]"
 license: Apache-2.0
-version: 0.1.2
+version: 0.2.0
 ---
 
 # Roblox UI design

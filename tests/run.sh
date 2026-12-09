@@ -5,7 +5,7 @@ set -u
 
 tests_dir=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$tests_dir/.." && pwd)
-scripts="$repo/plugin/skills/roblox-ui-design/scripts"
+scripts="$repo/plugin/skills/impeccable-roblox/scripts"
 check="$scripts/ui-check.sh"
 hook="$scripts/ui-check-hook.sh"
 fixtures="$tests_dir/fixtures"
@@ -205,7 +205,7 @@ expect_out_empty "hook: nothing on stdout"
 run_hook "$fixtures" "$(hook_json "$proj/ui/Button.luau" "$proj")"
 expect_status "hook: uses cwd from the JSON" 2
 
-run_hook "$proj" "$(hook_json "$proj/ui/Button.luau" "$proj")" ROBLOX_UI_DESIGN_HOOK=0
+run_hook "$proj" "$(hook_json "$proj/ui/Button.luau" "$proj")" IMPECCABLE_ROBLOX_HOOK=0
 expect_status "hook: env opt-out exit 0" 0
 expect_err_empty "hook: env opt-out is quiet"
 

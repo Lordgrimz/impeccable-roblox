@@ -7,7 +7,7 @@ Issues and pull requests are welcome. Keep changes small and say what they fix.
 ```
 bash tests/run.sh          # ui-check and hook tests
 bash tests/check-links.sh  # relative links in the docs point at files that exist
-shellcheck plugin/skills/roblox-ui-design/scripts/*.sh tests/*.sh
+shellcheck plugin/skills/impeccable-roblox/scripts/*.sh tests/*.sh
 claude plugin validate ./plugin
 claude plugin validate .
 ```

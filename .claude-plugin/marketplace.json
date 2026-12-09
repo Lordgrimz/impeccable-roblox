@@ -1,24 +1,24 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "roblox-ui-design",
+  "name": "impeccable-roblox",
   "metadata": {
-    "description": "Design judgment for Roblox game UI: 1 skill, 15 commands, a UI reviewer agent and a ui-check lint for Luau UI code."
+    "description": "An unofficial Roblox port of Impeccable. Design judgment for Roblox game UI: 1 skill, 15 commands, a UI reviewer agent and a ui-check lint for Luau UI code."
   },
   "owner": {
     "name": "Lordgrimz"
   },
   "plugins": [
     {
-      "name": "roblox-ui-design",
-      "description": "Design judgment for Roblox game UI. 1 skill with 15 commands (/roblox-ui-design critique, polish, shape, document, etc.), a read-only UI reviewer agent, and a ui-check lint for Luau UI code.",
-      "version": "0.1.2",
+      "name": "impeccable-roblox",
+      "description": "An unofficial Roblox port of Impeccable. Design judgment for Roblox game UI: 1 skill with 15 commands (/impeccable-roblox critique, polish, shape, document, etc.), a read-only UI reviewer agent, and a ui-check lint for Luau UI code.",
+      "version": "0.2.0",
       "author": {
         "name": "Lordgrimz"
       },
       "source": "./plugin",
       "category": "design",
-      "homepage": "https://github.com/Lordgrimz/roblox-ui-design",
-      "repository": "https://github.com/Lordgrimz/roblox-ui-design",
+      "homepage": "https://github.com/Lordgrimz/impeccable-roblox",
+      "repository": "https://github.com/Lordgrimz/impeccable-roblox",
       "license": "Apache-2.0",
       "keywords": [
         "roblox",

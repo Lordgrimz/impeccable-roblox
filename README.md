@@ -1,29 +1,31 @@
-# roblox-ui-design
+# impeccable-roblox
 
 A Claude Code plugin that gives an AI coding agent design judgment for Roblox game UI: the HUD,
 menus, shops, tutorials, death and round-end screens, and in-world UI. It adds one skill with 15
 commands, a read-only UI reviewer agent, and `ui-check`, a lint script for Luau UI code.
 
-It is a Roblox port of [Impeccable](https://github.com/pbakaus/impeccable). It is not affiliated
-with, endorsed by or sponsored by Roblox Corporation or the Impeccable project.
+It is an unofficial Roblox port of [Impeccable](https://github.com/pbakaus/impeccable) by Paul
+Bakaus. The name says where the design judgment comes from; the plugin is not made, endorsed or
+sponsored by the Impeccable project or by Roblox Corporation. Before 0.2.0 it was called
+`roblox-ui-design`.
 
 ## Install
 
 Claude Code:
 
 ```
-/plugin marketplace add Lordgrimz/roblox-ui-design
-/plugin install roblox-ui-design@roblox-ui-design
+/plugin marketplace add Lordgrimz/impeccable-roblox
+/plugin install impeccable-roblox@impeccable-roblox
 ```
 
 Other agents (Codex, Cursor and others that read skills): copy the folder
-`plugin/skills/roblox-ui-design` into the agent's skills folder. The skill works without the
+`plugin/skills/impeccable-roblox` into the agent's skills folder. The skill works without the
 plugin's hook and reviewer agent.
 
 ## Use
 
 ```
-/roblox-ui-design <command> [surface]
+/impeccable-roblox <command> [surface]
 ```
 
 With no command, the skill suggests two or three commands based on what it sees in the project.
@@ -69,7 +71,7 @@ hook = on            # off disables the PostToolUse hook for this project
 ## ui-check
 
 ```
-bash <path-to-this-repo>/plugin/skills/roblox-ui-design/scripts/ui-check.sh [--config FILE] [--theme FILE]... [PATH...]
+bash <path-to-this-repo>/plugin/skills/impeccable-roblox/scripts/ui-check.sh [--config FILE] [--theme FILE]... [PATH...]
 ```
 
 The skill runs it for you. To run it by hand, use a clone of this repository and run it with your
@@ -101,7 +103,7 @@ Findings go back to Claude so it can fix them in the same turn. The hook never b
 it stays silent when something it needs is missing.
 
 Turn it off for one project with `hook = off` in `.ui-check`, or everywhere by setting the
-environment variable `ROBLOX_UI_DESIGN_HOOK=0`.
+environment variable `IMPECCABLE_ROBLOX_HOOK=0`.
 
 ## Screenshots need Roblox Studio's MCP server
 

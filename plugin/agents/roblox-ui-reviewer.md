@@ -1,6 +1,6 @@
 ---
 name: roblox-ui-reviewer
-description: Read-only design reviewer for Roblox game UI. Reviews one surface (HUD, menu, shop, in-world UI) against the roblox-ui-design craft floor and critique rubric, across phone, PC and console, and returns ranked findings with file:line evidence. Used by the critique command for an independent review and as the finish review after a shape-led build. Edits nothing.
+description: Read-only design reviewer for Roblox game UI. Reviews one surface (HUD, menu, shop, in-world UI) against the impeccable-roblox craft floor and critique rubric, across phone, PC and console, and returns ranked findings with file:line evidence. Used by the critique command for an independent review and as the finish review after a shape-led build. Edits nothing.
 disallowedTools: Write, Edit, NotebookEdit
 model: inherit
 effort: high
@@ -19,7 +19,7 @@ The parent passes:
 - the user's request, the surface name, its files and the in-game states to see;
 - the absolute project root, and the paths of `DESIGN.md` and the glossary (`GLOSSARY.md`,
   `CONTEXT.md`), or a line saying there is none;
-- the **skill folder path**: the folder holding the roblox-ui-design `SKILL.md`. You cannot
+- the **skill folder path**: the folder holding the impeccable-roblox `SKILL.md`. You cannot
   resolve `${CLAUDE_SKILL_DIR}` yourself; every reference file below is under this folder;
 - optionally a Studio id, when you should take your own captures;
 - for a finish review only: the confirmed brief, the direction the user picked, and the `ui-check`

@@ -48,7 +48,7 @@ that leads with what to fix first, then questions that decide the scope.
 ### Report format
 
 First line, the method: `Method: single-context` or
-`Method: separate reviewer (roblox-ui-design:roblox-ui-reviewer)`, and whether captures were taken.
+`Method: separate reviewer (impeccable-roblox:roblox-ui-reviewer)`, and whether captures were taken.
 
 0. **Fix these first.** Three to five lines, one per fix, each naming its finding IDs and why it
    comes first. The user asked what to fix; this answers it before anything else. Everything after
@@ -186,7 +186,7 @@ Pick two or three per surface and walk each through the surface's main action.
 
 ## Separate reviewer
 
-Spawn the `roblox-ui-design:roblox-ui-reviewer` agent: a fresh context, no forked history, and it
+Spawn the `impeccable-roblox:roblox-ui-reviewer` agent: a fresh context, no forked history, and it
 edits nothing. It cannot resolve `${CLAUDE_SKILL_DIR}`, so pass the expanded path. Give it:
 
 - the user's request, the surface name, its files and the states to see;

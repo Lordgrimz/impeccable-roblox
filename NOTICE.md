@@ -1,13 +1,13 @@
 # Notice
 
-roblox-ui-design
+impeccable-roblox
 Copyright 2026 Lordgrimz
 
 Licensed under the Apache License, Version 2.0 (see `LICENSE`).
 
 ## Impeccable
 
-The skill in `plugin/skills/roblox-ui-design/` and the agent in `plugin/agents/` are a Roblox port
+The skill in `plugin/skills/impeccable-roblox/` and the agent in `plugin/agents/` are a Roblox port
 of **Impeccable** version 4.13.1.
 
 - Upstream: https://github.com/pbakaus/impeccable
@@ -29,7 +29,7 @@ at runtime.
 
 ## Which upstream files each file adapts
 
-Paths here are relative to `plugin/skills/roblox-ui-design/` unless they start with `plugin/`.
+Paths here are relative to `plugin/skills/impeccable-roblox/` unless they start with `plugin/`.
 Upstream paths are relative to `skills/impeccable/` in Impeccable 4.13.1 unless they start with
 `agents/`.
 

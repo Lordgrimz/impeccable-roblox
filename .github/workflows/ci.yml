@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: shellcheck
-        run: shellcheck plugin/skills/roblox-ui-design/scripts/*.sh tests/*.sh
+        run: shellcheck plugin/skills/impeccable-roblox/scripts/*.sh tests/*.sh
       - name: JSON is valid
         run: |
           for file in .claude-plugin/marketplace.json plugin/.claude-plugin/plugin.json plugin/hooks/hooks.json; do

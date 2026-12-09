@@ -6,6 +6,18 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
+### Changed
+
+- Renamed from `roblox-ui-design` to `impeccable-roblox`, so the name says it is a port of
+  Impeccable: the GitHub repository, the marketplace, the plugin, the skill and its command
+  (`/impeccable-roblox`). Reinstall with `/plugin marketplace add Lordgrimz/impeccable-roblox` and
+  `/plugin install impeccable-roblox@impeccable-roblox`. The reviewer agent is now
+  `impeccable-roblox:roblox-ui-reviewer`.
+- The hook's off switch is now the environment variable `IMPECCABLE_ROBLOX_HOOK=0`
+  (`hook = off` in `.ui-check` is unchanged).
+
 ## [0.1.2] - 2026-12-09
 
 ### Added
@@ -62,7 +74,8 @@ All notable changes to this project are recorded here. The format follows
 - Eval cases under `evals/`, tests for `ui-check` and the hook under `tests/`, and CI on Linux,
   macOS and Windows.
 
-[Unreleased]: https://github.com/Lordgrimz/roblox-ui-design/compare/v0.1.2...HEAD
-[0.1.2]: https://github.com/Lordgrimz/roblox-ui-design/compare/v0.1.1...v0.1.2
-[0.1.1]: https://github.com/Lordgrimz/roblox-ui-design/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/Lordgrimz/roblox-ui-design/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Lordgrimz/impeccable-roblox/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Lordgrimz/impeccable-roblox/compare/v0.1.2...v0.2.0
+[0.1.2]: https://github.com/Lordgrimz/impeccable-roblox/compare/v0.1.1...v0.1.2
+[0.1.1]: https://github.com/Lordgrimz/impeccable-roblox/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/Lordgrimz/impeccable-roblox/releases/tag/v0.1.0

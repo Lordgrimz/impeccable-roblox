@@ -104,7 +104,7 @@ Only when no `.ui-check` exists and the UI folders are clear (the UI code cluste
 that hold little else):
 
 ```
-# roblox-ui-design: folders ui-check scans, and the theme module exempt from raw-color
+# impeccable-roblox: folders ui-check scans, and the theme module exempt from raw-color
 paths = <UI folder> <hooks or shared UI folder>
 theme = <theme module path>
 hook = on            # off disables the PostToolUse hook for this project

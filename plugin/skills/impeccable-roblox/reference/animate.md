@@ -111,7 +111,7 @@ Run `bash "${CLAUDE_SKILL_DIR}/scripts/ui-check.sh" <changed files>`, take the c
      returns file paths for the video, a manifest and frame times.
    - `screen_capture` at the key moments: before, first frame of motion, middle, settled.
    - Capture entrance and exit separately.
-2. **Review it**, fresh. Spawn the `roblox-ui-design:roblox-ui-reviewer` agent (no forked history)
+2. **Review it**, fresh. Spawn the `impeccable-roblox:roblox-ui-reviewer` agent (no forked history)
    with the prompt below; it drives Studio itself, so leave Studio alone while it runs. Without a
    subagent, step out of the build mindset and run the same checks yourself, and say the review was
    single-context.

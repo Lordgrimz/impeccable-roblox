@@ -7,12 +7,12 @@
 # shows to Claude after the edit. Every other case, including any failure of this script,
 # exits 0 with no output, so the hook never gets in the way.
 #
-# Off switches: the environment variable ROBLOX_UI_DESIGN_HOOK=0, or "hook = off" in the
+# Off switches: the environment variable IMPECCABLE_ROBLOX_HOOK=0, or "hook = off" in the
 # project's .ui-check.
 set -u
 set -f
 
-[ "${ROBLOX_UI_DESIGN_HOOK:-1}" = "0" ] && exit 0
+[ "${IMPECCABLE_ROBLOX_HOOK:-1}" = "0" ] && exit 0
 
 script_dir=$(cd "$(dirname "$0")" 2>/dev/null && pwd) || exit 0
 input=$(cat 2>/dev/null) || exit 0
@@ -95,7 +95,7 @@ output=$(bash "$script_dir/ui-check.sh" "$rel" 2>/dev/null)
 status=$?
 if [ $status -eq 1 ] && [ -n "$output" ]; then
 	{
-		echo "ui-check found UI convention issues in $rel (roblox-ui-design):"
+		echo "ui-check found UI convention issues in $rel (impeccable-roblox):"
 		printf '%s\n' "$output"
 		echo "Fix them, or mark a permanent exception with \"-- ui-check: allow <rule> <reason>\"."
 	} >&2
